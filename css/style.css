@@ -88,3 +88,26 @@ body:not(.editor_enable):not(:has(.o_main_navbar)):has(#wrap #ts-test.ts98) #wra
  & .title button:hover,& .bar button:hover{filter:brightness(1.13)}
  @media(max-width:500px){& .start{font-size:16px;padding:0 9px 0 5px} & .intro{padding:9px;gap:8px}}
 }
+
+#ts-test.ts98 {
+ & .shortcuts button{position:absolute;touch-action:none;user-select:none}
+ & .shortcuts .moving{z-index:1;cursor:grabbing;opacity:.8}
+ & .shortcuts svg{pointer-events:none}
+ & .xp-popup{position:absolute;z-index:5;min-width:192px;padding:2px;background:#fff;border:1px solid #777;box-shadow:3px 4px 5px #0005}
+ & .xp-popup button{display:block;width:100%;text-align:left;background:white;font:13px Tahoma,Arial;padding:7px 16px}
+ & .xp-popup button:is(:hover,:focus-visible){background:#316ac5;color:white;outline:none}
+ & .win:not(.full){max-width:100%;max-height:100%}
+ & .win .title{flex-shrink:0}
+ & .xp-grip{position:absolute;touch-action:none;user-select:none;z-index:1}
+ & .full .xp-grip{display:none}
+ & .xp-grip:is(.n,.s){left:10px;right:10px;height:7px;cursor:ns-resize}
+ & .xp-grip:is(.w,.e){top:10px;bottom:10px;width:7px;cursor:ew-resize}
+ & .xp-grip:is(.nw,.se,.sw,.ne){width:14px;height:14px;cursor:nwse-resize}
+ & .xp-grip:is(.sw,.ne){cursor:nesw-resize}
+ & .xp-grip:is(.n,.ne,.nw){top:-3px}
+ & .xp-grip:is(.s,.se,.sw){bottom:-3px}
+ & .xp-grip:is(.w,.nw,.sw){left:-3px}
+ & .xp-grip:is(.e,.ne,.se){right:-3px}
+ & .xp-grip.se{background:repeating-linear-gradient(135deg,transparent 0 2px,#777 2px 3px,#fff 3px 4px);clip-path:polygon(0 100%,100% 0,100% 100%);right:0;bottom:0}
+ @media(pointer:coarse){& .xp-grip.se{width:24px;height:24px}}
+}

@@ -14,7 +14,7 @@
  const link=(url,label)=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+label+' ↗</a>';
  const launch=i=>'<button data-app="'+i+'">'+icon(i)+apps[i]+'</button>';
  const contents=[
- '<div class="intro">'+icon(0)+'<div><small>PORTFOLIO PERSONNEL</small><h1>Thomas Simon</h1></div></div><p>Bienvenue sur mon bureau ! Clique sur une icône pour ouvrir un dossier. Tu peux déplacer les fenêtres par leur barre de titre.</p><div class="links">'+launch(1)+launch(2)+'</div>',
+ '<div class="intro">'+icon(0)+'<div><small>PORTFOLIO PERSONNEL</small><h1>Thomas Simon</h1></div></div><p>Bienvenue sur mon bureau ! Clique sur une icône pour ouvrir un dossier. Déplace les raccourcis et les fenêtres, tire sur leurs bords ou fais un clic droit sur le bureau.</p><div class="links">'+launch(1)+launch(2)+'</div>',
  '<h2>Bureau XP</h2><p>Mon portfolio reprend les gestes d’un bureau des années 2000. Les fenêtres se superposent, se réduisent et se rouvrent depuis la barre des tâches.</p><p>HTML · CSS · JavaScript · Odoo · GitHub Pages</p>'+link(github+'/portfolio/tree/test-odoo','Voir le code source'),
  '<h2>Mon parcours</h2><p>Formations et expériences à venir.</p>',
  '<h2>Thomas Simon</h2><p>Retrouve mes projets et mon activité sur GitHub.</p>'+link(github,'SoulofMajin'),
@@ -29,6 +29,95 @@
    w.style.left=Math.max(0,Math.min(x,area.clientWidth-w.offsetWidth))+'px';
    w.style.top=Math.max(0,Math.min(y,area.clientHeight-w.offsetHeight))+'px';
  }
+ const shortcuts=[...area.querySelectorAll('.shortcuts button')];
+ const key='ts-xp-shortcuts-v1';
+ let positions={};
+ try{positions=JSON.parse(localStorage.getItem(key))||{}}catch{}
+ function arrange(){
+   const rows=Math.max(1,Math.floor((area.clientHeight-12)/94));
+   shortcuts.forEach((b,i)=>{
+     const pos=positions[i];
+     fit(b,pos?pos[0]*(area.clientWidth-b.offsetWidth):4+106*Math.floor(i/rows),
+           pos?pos[1]*(area.clientHeight-b.offsetHeight):12+94*(i%rows));
+   });
+ }
+ function save(){
+   try{localStorage.setItem(key,JSON.stringify(positions))}catch{}
+ }
+ shortcuts.forEach((b,i)=>{
+   let moved=false;
+   b.onpointerdown=e=>{
+     if(e.button||!e.isPrimary)return;
+     moved=false;
+     const x=b.offsetLeft,y=b.offsetTop;
+     b.setPointerCapture(e.pointerId);
+     b.onpointermove=p=>{
+       const dx=p.clientX-e.clientX,dy=p.clientY-e.clientY;
+       if(!moved&&Math.hypot(dx,dy)<6)return;
+       moved=true;b.classList.add('moving');fit(b,x+dx,y+dy);
+     };
+     b.onlostpointercapture=()=>{
+       b.onpointermove=null;b.classList.remove('moving');
+       if(!moved)return;
+       positions[i]=[b.offsetLeft/Math.max(1,area.clientWidth-b.offsetWidth),
+                     b.offsetTop/Math.max(1,area.clientHeight-b.offsetHeight)];
+       save();
+     };
+   };
+   b.onclick=e=>{if(moved&&e.detail)e.stopPropagation()};
+ });
+ const popup=document.createElement('div');
+ popup.className='xp-popup';popup.hidden=true;root.append(popup);
+ function dismiss(){popup.hidden=true}
+ document.addEventListener('pointerdown',e=>{if(!popup.contains(e.target))dismiss()},true);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')dismiss()});
+ area.oncontextmenu=e=>{
+   if(e.target.closest('.paper'))return;
+   e.preventDefault();
+   menu.hidden=true;start.setAttribute('aria-expanded','false');
+   const shortcut=e.target.closest('.shortcuts button'),w=e.target.closest('.win');
+   popup.replaceChildren();
+   function option(label,action){
+     const item=document.createElement('button');item.textContent=label;
+     item.onclick=()=>{dismiss();action()};popup.append(item);
+   }
+   if(w){
+     focus(w);
+     w.querySelectorAll('.title button').forEach(b=>option(b.getAttribute('aria-label'),()=>b.click()));
+   }else{
+     if(shortcut)option('Ouvrir — '+apps[shortcut.dataset.app],()=>openApp(+shortcut.dataset.app));
+     option('Réorganiser les icônes',()=>{positions={};save();arrange()});
+     option('Afficher le bureau',()=>windows.forEach(v=>hide(v)));
+     option('Propriétés d’affichage',()=>openApp(4));
+   }
+   popup.hidden=false;
+   const r=root.getBoundingClientRect();
+   fit(popup,e.clientX-r.left,e.clientY-r.top);
+   popup.firstChild.focus({preventScroll:true});
+ };
+ function grips(w){
+   for(const dir of ['n','s','e','w','ne','nw','se','sw']){
+     const grip=document.createElement('div');
+     grip.className='xp-grip '+dir;w.append(grip);
+     grip.onpointerdown=e=>{
+       if(e.button||!e.isPrimary)return;
+       e.preventDefault();grip.setPointerCapture(e.pointerId);
+       const x=w.offsetLeft,y=w.offsetTop,r=x+w.offsetWidth,b=y+w.offsetHeight;
+       const clamp=(n,min,max)=>Math.max(min,Math.min(n,max));
+       const minW=Math.min(260,r-x),minH=Math.min(145,b-y);
+       grip.onpointermove=p=>{
+         const dx=p.clientX-e.clientX,dy=p.clientY-e.clientY;
+         const left=dir.includes('w')?clamp(x+dx,0,r-minW):x;
+         const top=dir.includes('n')?clamp(y+dy,0,b-minH):y;
+         const right=dir.includes('e')?clamp(r+dx,x+minW,area.clientWidth):r;
+         const bottom=dir.includes('s')?clamp(b+dy,y+minH,area.clientHeight):b;
+         Object.assign(w.style,{left:left+'px',top:top+'px',width:right-left+'px',height:bottom-top+'px'});
+       };
+       grip.onlostpointercapture=()=>grip.onpointermove=null;
+     };
+   }
+ }
+ arrange();
  function focus(w){
    w.hidden=false; w.style.zIndex=++z;
    for(const v of windows.values()){
@@ -45,11 +134,11 @@
  }
  function openApp(i){
    const id='ts-app-'+i;
-   if(windows.has(id)){const v=windows.get(id);focus(v);fit(v);return}
+   if(windows.has(id)){const v=windows.get(id);focus(v);if(!v.classList.contains("full"))fit(v);return}
    const w=document.createElement('div');
    w.id=id;w.className='win';w.setAttribute('role','region');w.setAttribute('aria-label',apps[i]);
    w.innerHTML='<div class="title">'+icon(i)+'<b>'+apps[i]+'</b><button aria-label="Réduire">−</button><button aria-label="Agrandir">□</button><button aria-label="Fermer">×</button></div><div class="paper">'+contents[i]+'</div>';
-   area.append(w);
+   area.append(w);grips(w);
    const t=w.firstChild,[min,max,exit]=t.querySelectorAll('button');
    w.task=document.createElement('button');w.task.innerHTML=icon(i)+'<span>'+apps[i]+'</span>';w.task.title=apps[i];
    find('.tasks').append(w.task);
@@ -77,7 +166,7 @@
    if(b?.dataset.color)area.style.background=b.dataset.color==="plaine"?"":b.dataset.color;
  });
  root.onkeydown=e=>{if(e.key==='Escape'&&!menu.hidden)start.click()};
- new ResizeObserver(()=>windows.forEach(w=>{if(!w.hidden&&!w.classList.contains('full'))fit(w)})).observe(area);
+ new ResizeObserver(()=>{arrange();dismiss();windows.forEach(w=>{if(!w.hidden&&!w.classList.contains('full'))fit(w)})}).observe(area);
  function tick(){find('time').textContent=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}
  tick();const timer=setInterval(()=>root.isConnected?tick():clearInterval(timer),10000);
  openApp(0);
