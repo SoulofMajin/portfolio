@@ -124,3 +124,60 @@ body:not(.editor_enable):not(:has(.o_main_navbar)):has(#wrap #ts-test.ts98) #wra
  & .links button{flex:1 1 43%}
 }
 #ts-test.ts98 .launch:before{content:"Simon Thomas"}
+
+#ts-test.ts98 {
+ --frame:#0652eb;--accent:#316ac5;
+ &[data-theme=Olive]{--blue:linear-gradient(#cbd5a6,#899d5d 18%,#697f3e 75%,#9fb36d);--frame:#74874a;--accent:#607638}
+ &[data-theme=Argent]{--blue:linear-gradient(#e9eaff,#abb0cb 18%,#767f9e 75%,#b1b8cf);--frame:#848da6;--accent:#565e83}
+ & .win.active{background:var(--frame);box-shadow:inset 0 0 0 1px #0003}
+ & .bar,& .launch{background:var(--blue)}
+ & .tasks button,& .calendar .today{background:var(--accent);color:white}
+ & .tasks [aria-pressed=true]{background:var(--frame);box-shadow:inset 1px 2px 6px #0007}
+ & .area{touch-action:none}
+ & .paper{touch-action:pan-y}
+ & .shortcuts button[aria-pressed=true]{background:#124ebb99;outline:1px dotted white}
+ & .marquee{position:absolute;background:#3087fa55;border:1px solid #1859bb;pointer-events:none}
+ & .launch{width:min(410px,100%);padding:3px;z-index:4}
+ & .launch:before{display:none}
+ & .user,& .account button{display:flex;gap:12px;align-items:center;color:white;padding:10px;font:bold 19px Tahoma,Arial;text-shadow:1px 1px 2px #123}
+ & .avatar{background:linear-gradient(#78c7ff,#2852a0);border:2px solid white;box-shadow:1px 2px 5px #0036;border-radius:6px;padding:8px;color:white}
+ & .columns{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid orange;background:white}
+ & .columns>div+div{background:#dcecff;border-left:1px solid #93b4df}
+ & .columns strong,.columns p{margin:8px;color:#425576;font-size:12px}
+ & .columns hr{border:0;border-top:1px solid #ddd}
+ & .launch .columns button{background:transparent;color:#143665;padding:10px 6px;text-align:left}
+ & .launch .columns button:hover{background:var(--accent);color:white}
+ & .launch .session{background:transparent;color:white;justify-content:end}
+ & .welcome{position:absolute;inset:0;z-index:9;background:#080b13;color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px}
+ & .brand{font:bold clamp(44px,7vw,80px) 'Trebuchet MS',Arial;letter-spacing:-3px;text-shadow:2px 3px 4px #10205f88}
+ & .brand em{color:#ff9236;vertical-align:super;font-size:.57em}
+ & .brand small{display:block;color:white;letter-spacing:1px;font:18px Tahoma,Arial}
+ & .welcome progress{accent-color:#3386ff}
+ & .welcome button{color:white;background:#ffffff14;border:1px solid #ffffff70;border-radius:8px}
+ & .signin{background:radial-gradient(circle at 20% 5%,#99bfff,#5785df 50%,#446bc6);border-block:7vh solid #123897;flex-direction:row}
+ & .account{padding:42px;border-left:1px solid #fff9}
+ & .account button{background:linear-gradient(90deg,#103598,transparent);margin-bottom:20px}
+ & .account label{font:14px Tahoma,Arial}
+ & time{cursor:pointer}
+ & .calendar{position:absolute;bottom:40px;right:2px;background:#fff;border:3px solid var(--frame);padding:10px;width:min(290px,100%);box-shadow:3px 4px 8px #0004;z-index:3;text-align:center}
+ & .calendar div,.xpnav{display:flex;align-items:center;gap:4px;justify-content:space-between}
+ & .calendar section{display:grid;grid-template-columns:repeat(7,1fr);line-height:28px;margin:6px auto}
+ & .calendar button{background:#e2edff;color:#113e88}
+ & #ts-app-6 .paper{padding:9px}
+ & .xpnav code{background:white;border:1px solid #999;flex:1;padding:5px;color:#222;font:13px monospace}
+ & .xpnav button:disabled{opacity:.5}
+ & .files{background:white;border:1px solid #aaa;margin-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));align-content:start;min-height:180px;padding:6px}
+ & .files button{background:white;border:none;flex-direction:column;padding:10px 2px;font-size:13px}
+ & .files button:hover{background:#dfecff}
+ & .files svg{width:37px;height:37px}
+ & #ts-app-7{height:min(325px,90%)}
+ & #ts-app-7 .paper{background:#090909;color:#eee;font:14px/1.45 monospace;padding:10px;white-space:pre-wrap}
+ & #ts-app-7 form{display:flex;flex-wrap:wrap}
+ & #ts-app-7 input{font:inherit;background:transparent;color:white;border:0;outline:none;flex:1;min-width:80px;padding:0}
+ @media(max-width:680px){
+ & .signin{flex-direction:column}
+ & .account{border:0;border-top:1px solid #fff8;padding:22px 0}
+ & .tasks{overflow-x:auto}
+ & .tasks button{min-width:26px}
+ }
+}
