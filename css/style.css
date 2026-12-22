@@ -1,6 +1,55 @@
-#ts-test { margin: 8vh auto; width: min(90%,40rem); box-sizing:border-box; padding: 6%; background:#084940; color:white; border-radius:24px; font: 1.1rem system-ui; }
-#ts-test h1 { color:white; }
-#ts-test small, #ts-test span, #ts-test .ts-css::after { color:#82f3cf; }
-#ts-test .ts-css { font-size:0; }
-#ts-test .ts-css::after { content:"chargé · v2"; font-size:1.1rem; }
-
+#ts-test.ts98 {
+ --edge: inset 1px 1px white,inset -1px -1px #111,inset 2px 2px #dfdfdf,inset -2px -2px #808080;
+ --sink: inset 1px 1px #555,inset -1px -1px white;
+ position:relative; isolation:isolate; display:flex; flex-direction:column; height:100vh;height:100dvh; min-height:390px; color:#111; font:14px/1.35 Tahoma,Arial,sans-serif; text-align:left;
+ & * {box-sizing:border-box}
+ & [hidden]{display:none!important}
+ & svg{width:21px;height:21px;flex:none}
+ & button,.win,.launch{background:#c0c0c0;box-shadow:var(--edge);border:0;border-radius:0;color:black}
+ & button{font:inherit;padding:6px 10px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;justify-content:center}
+ & button:active, & [aria-pressed=true], & [aria-expanded=true]{box-shadow:var(--sink);background:#eee}
+ & button:focus-visible{outline:2px dotted #111;outline-offset:-4px}
+ & .area{background:#008080;position:relative;flex:1;overflow:hidden;isolation:isolate}
+ & .shortcuts{display:flex;flex-flow:column wrap;align-content:flex-start;height:100%;padding:12px 4px;gap:6px}
+ & .shortcuts button{background:none;box-shadow:none;color:white;text-shadow:1px 1px #111;flex-direction:column;width:106px;height:88px;padding:0}
+ & .shortcuts button:is(:hover,:focus-visible){background:#00008080;outline:1px dotted white}
+ & .shortcuts svg{width:44px;height:44px}
+ & .win{position:absolute;width:min(482px,96%);max-height:96%;padding:4px;display:flex;flex-direction:column;filter:drop-shadow(3px 4px 0 #0003)}
+ & .full{inset:0!important;width:100%;height:100%;max-height:100%}
+ & .title,.bar,.tasks,.links,.intro{display:flex;align-items:center;gap:4px}
+ & .title{background:#777;color:white;padding:4px;cursor:move;touch-action:none;user-select:none}
+ & .active .title{background:linear-gradient(90deg,#000080,#1084d0)}
+ & .title b{flex:1}
+ & .title button{width:24px;height:23px;font:bold 18px Arial;padding:0}
+ & .paper{margin-top:5px;flex:1;background:white;box-shadow:var(--sink);padding:clamp(16px,4vw,32px);overflow:auto;font-size:16px;line-height:1.55}
+ & h1,& h2{color:navy;font:bold clamp(24px,5vw,36px)/1.1 Arial;margin:0}
+ & h2{font-size:24px}
+ & p{margin:18px 0}
+ & a{color:#0000c0;text-decoration:underline}
+ & .intro{gap:16px}
+ & .intro svg{width:72px;height:72px}
+ & small{font:bold 12px monospace;letter-spacing:2px;color:teal}
+ & .links{gap:8px;flex-wrap:wrap}
+ & .paper button{font-size:14px;min-height:36px;margin-top:3px}
+ & .bar{background:silver;padding:5px 4px;box-shadow:inset 0 2px white}
+ & .start{font-weight:bold;font-size:16px}
+ & .tasks{flex:1;min-width:0}
+ & .tasks button{flex:0 1 155px;min-width:0;justify-content:start;overflow:hidden}
+ & .tasks span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ & time{padding:7px 12px;box-shadow:var(--sink)}
+ & .launch{position:absolute;bottom:43px;left:4px;z-index:2;padding:4px 4px 4px 24px;width:210px}
+ & .launch:before{content:"";position:absolute;inset:4px auto 4px 4px;width:20px;background:linear-gradient(navy,#1684d0)}
+ & .launch button{display:flex;width:100%;justify-content:start;box-shadow:none;padding:10px}
+ & .launch button:hover{background:navy;color:white}
+ @media(max-width:620px){
+ & .tasks span{display:none}
+ & .tasks button{justify-content:center;padding:6px 0}
+ & .tasks svg{width:17px}
+ & .title button{width:32px;height:32px}
+ & .intro svg{width:50px;height:50px}
+ & .links button{font-size:13px;padding:5px}
+ & time{padding:7px}
+ }
+}
+/* Only hide the site navigation for visitors on the desktop page. */
+body:not(.editor_enable):not(:has(.o_main_navbar)):has(#wrap #ts-test.ts98) #wrapwrap > :is(header,footer){display:none}
