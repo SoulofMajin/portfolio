@@ -9,16 +9,32 @@
  '<path fill="#ffd551" d="M1 8h22v14H1z"/><path fill="#fff" d="M4 15V2h16v13"/><path stroke="blue" d="M7 5h9M7 8h8"/><path fill="#fff399" d="M1 8l11 8 11-8v14H1z"/><path d="M1 22l8-8m6 0 8 8"/>',
  '<path fill="#ddd" d="M1 4h22v16H1z"/><path stroke="#000080" stroke-width="3" d="M2 6h20"/><path stroke="#555" d="M4 10h16M4 14h16M4 18h16"/><path stroke-width="3" stroke="teal" d="M8 9v3m8 0v4m-5 0v3"/>'
  ];
+ paths.push('<path fill="white" d="M3 1h13l5 5v17H3z"/><path fill="#eee" d="M16 1v6h5"/><path fill="#e43724" d="M1 10h21v10H1z"/><text x="3" y="18" stroke="none" fill="white" font-size="8" font-weight="bold">PDF</text>');
  const icon=i=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="0.75" stroke-linejoin="round">'+paths[i]+'</svg>';
- const apps=['Mon profil','Mes projets','Mon parcours','Contact','Affichage'];
+ const apps=['Mon profil','Mes projets','Mon parcours','Contact','Affichage','Mon CV'];
  const link=(url,label)=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+label+' ↗</a>';
  const launch=i=>'<button data-app="'+i+'">'+icon(i)+apps[i]+'</button>';
+ const base=new URL('../cv/',document.currentScript?.src || 'https://soulofmajin.github.io/portfolio/js/main.js');
+ const pdf=lang=>new URL('CV_SimonT_2026_'+lang+'.pdf',base).href;
+ const email='simon.thomas@etu.toulouse-inp.fr';
+ const linkedin='https://www.linkedin.com/in/simon-thomas-8b5b74386';
+ const panel=(name,body,expanded=false)=>'<details '+(expanded?'open':'')+'><summary>'+name+'</summary><div>'+body+'</div></details>';
  const contents=[
- '<div class="intro">'+icon(0)+'<div><small>PORTFOLIO PERSONNEL</small><h1>Thomas Simon</h1></div></div><p>Bienvenue sur mon bureau ! Clique sur une icône pour ouvrir un dossier. Déplace les raccourcis et les fenêtres, tire sur leurs bords ou fais un clic droit sur le bureau.</p><div class="links">'+launch(1)+launch(2)+'</div>',
- '<h2>Bureau XP</h2><p>Mon portfolio reprend les gestes d’un bureau des années 2000. Les fenêtres se superposent, se réduisent et se rouvrent depuis la barre des tâches.</p><p>HTML · CSS · JavaScript · Odoo · GitHub Pages</p>'+link(github+'/portfolio/tree/test-odoo','Voir le code source'),
- '<h2>Mon parcours</h2><p>Formations et expériences à venir.</p>',
- '<h2>Thomas Simon</h2><p>Retrouve mes projets et mon activité sur GitHub.</p>'+link(github,'SoulofMajin'),
- '<h2>Fond d’écran</h2><p><button data-color="plaine">Colline verdoyante</button></p>'+['Sarcelle','Bleu marine','Prune','Ardoise'].map((s,i)=>'<button data-color="'+['#008080','#153769','#64395b','#38465b'][i]+'">'+s+'</button>').join(' ')
+ '<div class="intro">'+icon(0)+'<div><small>ENSEEIHT · TOULOUSE</small><h1>Simon Thomas</h1></div></div>'+
+ '<p>J’étudie l’informatique et les télécommunications à l’ENSEEIHT, après une prépa scientifique à La Réunion. J’aime apprendre en équipe et comprendre comment un logiciel passe de la conception à la livraison.</p>'+
+ '<div class="links">'+launch(1)+launch(2)+launch(5)+launch(3)+'</div>'+
+ panel('Compétences et langues','<strong>Programmation</strong><br>Python, C, OCaml, Ada et SQL. Notions de Rust.<p><strong>Langues</strong><br>Anglais professionnel, espagnol scolaire et notions de japonais.</p>')+
+ panel('Loisirs et voyages','J’aime le basket-ball, la cuisine et la musique.<p>J’ai voyagé en Espagne, en Andorre, en Angleterre, en Afrique du Sud, à Maurice et à Madagascar.</p>'),
+ '<h2>Mes projets</h2>'+
+ panel('Gestion d’une flotte d’hélicoptères','<small>JUIN – JUILLET 2026</small><p>J’ai contribué à la conception de l’architecture logicielle et développé une application pour gérer une flotte d’hélicoptères. J’ai ainsi suivi le projet jusqu’à sa livraison.</p>',true)+
+ panel('Modélisation physique','<small>JUILLET 2025 · BÉNÉVOLAT</small><p>À partir d’un problème physique lié à des modèles d’hélicoptères, j’ai reformulé la question pour pouvoir la résoudre par le calcul informatique.</p>')+
+ panel('Bureau XP · Ce portfolio','J’ai organisé mon portfolio comme un bureau des années 2000. Les fenêtres se déplacent et se redimensionnent. Le navigateur mémorise la position des raccourcis.<p>HTML · CSS · JavaScript · Odoo · GitHub Pages</p>'+link(github+'/portfolio/tree/test-odoo','Voir le code source'),true),
+ '<h2>Mon parcours</h2>'+
+ panel('Formation','<strong>2025–2026 · ENSEEIHT, Toulouse</strong><br>Première année du cycle ingénieur en informatique et télécommunications.<p><strong>2022–2025 · Lycée Leconte de Lisle</strong><br>Classes préparatoires MP2I et MPI à La Réunion.</p><strong>2022 · Lycée Marguerite Jauzelon</strong><br>Baccalauréat général, spécialités mathématiques et numérique et sciences informatiques, à La Réunion (ancien lycée Bellepierre).',true)+
+ panel('Expériences','<strong>Juin – juillet 2026 · Développeur</strong><br>Architecture logicielle et développement d’une application de gestion de flotte d’hélicoptères.<p><strong>Juillet 2025 · Assistant en modélisation bénévole</strong><br>Modélisation informatique d’un problème physique. Cette expérience m’a appris à prendre du recul sur un problème en apparence simple.</p><strong>Juin 2019 · Stage en montage vidéo chez Zoorit</strong><br>Montage et sous-titrage de publicités. J’ai découvert comment une équipe coordonne son travail et les outils qu’elle utilise pour communiquer.',true),
+ '<h2>Contact</h2><p>Simon Thomas · ENSEEIHT, Toulouse</p><p><a href="mailto:'+email+'">'+email+'</a></p><p>'+link(linkedin,'LinkedIn · Simon Thomas')+'</p><p>'+link(github,'GitHub · SoulofMajin')+'</p>'+launch(5),
+ '<h2>Fond d’écran</h2><p><button data-color="plaine">Colline verdoyante</button></p>'+['Sarcelle','Bleu marine','Prune','Ardoise'].map((s,i)=>'<button data-color="'+['#008080','#153769','#64395b','#38465b'][i]+'">'+s+'</button>').join(' '),
+ '<h2>Mon CV</h2><p>Simon Thomas · 2026 · Permis B</p>'+['FR','EN'].map(lang=>'<div class="pdfrow">'+icon(5)+'<div><strong>'+(lang==='FR'?'Français':'English')+'</strong><br>'+link(pdf(lang),'Ouvrir le PDF')+' · <a href="'+pdf(lang)+'" download>Télécharger</a></div></div>').join('')
  ];
  root.className='ts98';
  root.innerHTML='<div class="area"><div class="shortcuts">'+apps.map((_,i)=>launch(i)).join('')+'</div></div><div class="launch" hidden>'+apps.map((_,i)=>launch(i)).join('')+'</div><div class="bar"><button class="start" aria-expanded="false">'+icon(0)+'démarrer</button><div class="tasks"></div><time></time></div>';
@@ -158,6 +174,18 @@
      t.onlostpointercapture=()=>t.onpointermove=null;
    };
  }
+ root.addEventListener('click',async e=>{
+   const a=e.target.closest('.pdfrow a[download]');
+   if(!a || new URL(a.href).origin===location.origin)return;
+   e.preventDefault();
+   try{
+     const response=await fetch(a.href,{credentials:'omit'});
+     if(!response.ok)throw Error();
+     const tmp=document.createElement('a');
+     tmp.href=URL.createObjectURL(await response.blob());tmp.download=a.href.split('/').pop();tmp.click();
+     setTimeout(()=>URL.revokeObjectURL(tmp.href),60000);
+   }catch{location.assign(a.href)}
+ });
  root.addEventListener('click',e=>{
    menu.hidden=!(e.target.closest('.start')&&menu.hidden);
    start.setAttribute('aria-expanded',!menu.hidden);
