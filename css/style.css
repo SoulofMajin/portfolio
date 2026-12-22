@@ -53,3 +53,38 @@
 }
 /* Only hide the site navigation for visitors on the desktop page. */
 body:not(.editor_enable):not(:has(.o_main_navbar)):has(#wrap #ts-test.ts98) #wrapwrap > :is(header,footer){display:none}
+
+/* Luna — paysage adapté au format panoramique, source wallpapercave.com/wp/wp2754864.jpg */
+#ts-test.ts98 {
+ --blue:linear-gradient(#458efe,#0863f7 15%,#0052e5 70%,#126afa 94%,#003bb4);
+ --edge:none;
+ & .area{background:#357ec5 url("plaine.jpg") center center/cover no-repeat}
+ & .shortcuts button{font:13px Tahoma,Arial,sans-serif;text-shadow:1px 1px 2px #111,0 0 4px #111}
+ & svg{filter:drop-shadow(1px 2px 1px #0005)}
+ & .shortcuts button:is(:hover,:focus-visible){background:#245edb88;outline:1px dotted white}
+ & .win{border-radius:9px 9px 3px 3px;padding:3px;background:#769bdd;filter:drop-shadow(3px 6px 6px #0005)}
+ & .win.active{background:#0652eb;box-shadow:inset 0 0 0 1px #0036ac}
+ & .title{margin:-3px -3px 0;padding:5px 6px;border-radius:9px 9px 0 0;background:#779edc;text-shadow:1px 1px 2px #14316f;font: bold 15px 'Trebuchet MS',Arial}
+ & .active .title{background:var(--blue)}
+ & .title button{background:linear-gradient(135deg,#a8d1ff,#3479ef 45%,#0751d9);color:white;border:1px solid white;border-radius:4px;box-shadow:inset 1px 1px 2px #fffa,inset -1px -1px 2px #0005;text-shadow:1px 1px #0006}
+ & .title button:last-child{background:linear-gradient(135deg,#ffb597,#ed5629 48%,#c02204)}
+ & .paper{margin:0;background:#ece9d8;box-shadow:none;font:15px/1.5 Tahoma,Arial}
+ & .intro{background:linear-gradient(115deg,#fff,#e0edff);padding:16px;border:1px solid #a8b7cc;border-radius:4px}
+ & h1,& h2{color:#174995;font-family:'Trebuchet MS',Arial}
+ & small{color:#466493}
+ & .paper button{background:linear-gradient(white,#f3f2ed 73%,#d1cfc1);border:1px solid #003c74;border-radius:4px}
+ & .paper button:hover{box-shadow:inset 0 0 0 2px #ffc55c}
+ & .bar{background:linear-gradient(#3986ed,#2460d9 16%,#1955c9 32%,#2669ed 88%,#1946af);padding:0;height:39px;box-shadow:inset 0 2px 2px #8ac4ff}
+ & .start{height:100%;padding:0 20px 0 10px;border-radius:0 16px 16px 0;background:linear-gradient(#9be790,#489d40 20%,#328a30 62%,#60ba50);color:white;text-shadow:1px 2px 2px #174b20;font:italic bold 20px 'Trebuchet MS',Arial;box-shadow:inset -3px -3px 5px #14651c,inset 0 2px 4px #fff8,2px 0 3px #00317e}
+ & .start svg{width:26px;height:26px}
+ & .tasks button{height:31px;color:white;background:linear-gradient(#539afa,#397df2);border-radius:4px;box-shadow:inset 0 1px 2px #bde0ff,1px 1px 2px #073892}
+ & .tasks [aria-pressed=true]{background:#194da9;box-shadow:inset 1px 2px 4px #00256b}
+ & time{color:white;background:linear-gradient(#36c8ff,#0999eb 22%,#138ede);height:100%;display:flex;align-items:center;box-shadow:inset 2px 0 3px #0573be}
+ & .launch{bottom:39px;left:0;padding:0 3px 14px;width:min(300px,100%);background:var(--blue);border-radius:8px 8px 0 0;box-shadow:3px 2px 8px #0005}
+ & .launch:before{content:"Thomas Simon";display:block;position:static;background:none;color:white;width:auto;font:bold 19px 'Trebuchet MS',Arial;padding:18px;text-shadow:1px 1px 2px #124483;border-bottom:2px solid orange}
+ & .launch button{background:white;padding:9px 14px}
+ & .launch button:nth-child(n+4){background:#d9eaff;color:#134383}
+ & .launch button:is(:hover,:focus-visible){background:#316ac5;color:white}
+ & .title button:hover,& .bar button:hover{filter:brightness(1.13)}
+ @media(max-width:500px){& .start{font-size:16px;padding:0 9px 0 5px} & .intro{padding:9px;gap:8px}}
+}
