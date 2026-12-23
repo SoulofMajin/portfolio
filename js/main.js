@@ -1,4 +1,13 @@
 (() => {
+ const base=new URL('../cv/',document.currentScript?.src || 'https://soulofmajin.github.io/portfolio/js/main.js');
+ const prefs={theme:'Luna',background:'plaine',lang:"fr",recruiter:false,boot:true,recent:[]};
+ try{Object.assign(prefs,JSON.parse(localStorage.getItem('tsXP2')))}catch{}
+ function persist(){try{localStorage.setItem('tsXP2',JSON.stringify(prefs))}catch{}}
+ mount(false);
+ function mount(refresh){
+ const en=prefs.lang==='en';
+ const events=new AbortController();
+ const listen=(type,fn,capture=false)=>document.addEventListener(type,fn,{capture,signal:events.signal});
  const root=document.getElementById('ts-test');
  if(!root || root.classList.contains('ts98')) return;
  const github='https://github.com/SoulofMajin';
@@ -11,35 +20,38 @@
  ];
  paths.push('<path fill="white" d="M3 1h13l5 5v17H3z"/><path fill="#eee" d="M16 1v6h5"/><path fill="#e43724" d="M1 10h21v10H1z"/><text x="3" y="18" stroke="none" fill="white" font-size="8" font-weight="bold">PDF</text>');
  const icon=i=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="0.75" stroke-linejoin="round">'+paths[i]+'</svg>';
- const apps=['Mon profil','Mes projets','Mon parcours','Contact','Affichage','Mon CV'];
- const link=(url,label)=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+label+' ↗</a>';
+ const apps=[(en?'My profile':'Mon profil'),(en?'Projects':'Mes projets'),(en?'Background':'Mon parcours'),'Contact',(en?'Display':'Affichage'),(en?'My CV':'Mon CV')];
+ const link=(url,label)=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+label+'</a>';
  const launch=i=>'<button data-app="'+i+'">'+icon(i)+apps[i]+'</button>';
- const base=new URL('../cv/',document.currentScript?.src || 'https://soulofmajin.github.io/portfolio/js/main.js');
  const pdf=lang=>new URL('CV_SimonT_2026_'+lang+'.pdf',base).href;
  const email='simon.thomas@etu.toulouse-inp.fr';
  const linkedin='https://www.linkedin.com/in/simon-thomas-8b5b74386';
  const panel=(name,body,expanded=false)=>'<details '+(expanded?'open':'')+'><summary>'+name+'</summary><div>'+body+'</div></details>';
  const contents=[
  '<div class="intro">'+icon(0)+'<div><small>ENSEEIHT · TOULOUSE</small><h1>Simon Thomas</h1></div></div>'+
- '<p>J’étudie l’informatique et les télécommunications à l’ENSEEIHT, après une prépa scientifique à La Réunion. J’aime apprendre en équipe et comprendre comment un logiciel passe de la conception à la livraison.</p>'+
+ (en?'<p>I study computer science and telecommunications at ENSEEIHT after preparatory studies on Réunion Island. I enjoy learning with a team and following software from design to delivery.</p>':'<p>J’étudie l’informatique et les télécommunications à l’ENSEEIHT, après une prépa scientifique à La Réunion. J’aime apprendre en équipe et comprendre comment un logiciel passe de la conception à la livraison.</p>')+
  '<div class="links">'+launch(1)+launch(2)+launch(5)+launch(3)+'</div>'+
- panel('Compétences et langues','<strong>Programmation</strong><br>Python, Java, C, OCaml, Ada et SQL. Notions de Rust.<p><strong>Langues</strong><br>Anglais professionnel, espagnol scolaire et notions de japonais.</p>')+
- panel('Loisirs et voyages','J’aime le basket-ball, la cuisine et la musique.<p>J’ai voyagé en Espagne, en Andorre, en Angleterre, en Afrique du Sud, à Maurice et à Madagascar.</p>'),
- '<h2>Mes projets</h2>'+
- panel('Gestion d’une flotte d’hélicoptères','<small>JUIN – JUILLET 2026</small><p>J’ai contribué à la conception de l’architecture logicielle et développé une application pour gérer une flotte d’hélicoptères. J’ai ainsi suivi le projet jusqu’à sa livraison.</p>',true)+
- panel('Modélisation physique','<small>JUILLET 2025 · BÉNÉVOLAT</small><p>À partir d’un problème physique lié à des modèles d’hélicoptères, j’ai reformulé la question pour pouvoir la résoudre par le calcul informatique.</p>')+
- panel('Bureau XP · Ce portfolio','J’ai organisé mon portfolio comme un bureau des années 2000. Les fenêtres se déplacent et se redimensionnent. Le navigateur mémorise la position des raccourcis.<p>HTML · CSS · JavaScript · Odoo · GitHub Pages</p>'+link(github+'/portfolio/tree/test-odoo','Voir le code source'),true),
- '<h2>Mon parcours</h2>'+
- panel('Formation','<strong>2025–2026 · ENSEEIHT, Toulouse</strong><br>Première année du cycle ingénieur en informatique et télécommunications.<p><strong>2022–2025 · Lycée Leconte de Lisle</strong><br>Classes préparatoires MP2I et MPI à La Réunion.</p><strong>2022 · Lycée Marguerite Jauzelon</strong><br>Baccalauréat général, spécialités mathématiques et numérique et sciences informatiques, à La Réunion (ancien lycée Bellepierre).',true)+
- panel('Expériences','<strong>Juin – juillet 2026 · Développeur</strong><br>Architecture logicielle et développement d’une application de gestion de flotte d’hélicoptères.<p><strong>Juillet 2025 · Assistant en modélisation bénévole</strong><br>Modélisation informatique d’un problème physique. Cette expérience m’a appris à prendre du recul sur un problème en apparence simple.</p><strong>Juin 2019 · Stage en montage vidéo chez Zoorit</strong><br>Montage et sous-titrage de publicités. J’ai découvert comment une équipe coordonne son travail et les outils qu’elle utilise pour communiquer.',true),
+ panel((en?'Skills and languages':'Compétences et langues'),(en?'<strong>Programming</strong><br>Python, Java, C, OCaml, Ada and SQL. Basic Rust.<p><strong>Languages</strong><br>Professional English, school-level Spanish and basic Japanese.</p>':'<strong>Programmation</strong><br>Python, Java, C, OCaml, Ada et SQL. Notions de Rust.<p><strong>Langues</strong><br>Anglais professionnel, espagnol scolaire et notions de japonais.</p>'))+
+ panel((en?'Interests and travel':'Loisirs et voyages'),(en?'I enjoy basketball, cooking and music.<p>I have travelled to Spain, Andorra, England, South Africa, Mauritius and Madagascar.</p>':'J’aime le basket-ball, la cuisine et la musique.<p>J’ai voyagé en Espagne, en Andorre, en Angleterre, en Afrique du Sud, à Maurice et à Madagascar.</p>')),
+ (en?'<h2>Projects</h2>':'<h2>Mes projets</h2>')+
+ panel((en?'Helicopter fleet management':'Gestion d’une flotte d’hélicoptères'),(en?'<small>JUNE – JULY 2026</small><p>I helped design the software architecture and developed an application to manage a helicopter fleet. I followed the project through to delivery.</p>':'<small>JUIN – JUILLET 2026</small><p>J’ai contribué à la conception de l’architecture logicielle et développé une application pour gérer une flotte d’hélicoptères. J’ai ainsi suivi le projet jusqu’à sa livraison.</p>'),true)+
+ panel((en?'Physical modelling':'Modélisation physique'),(en?'<small>JULY 2025 · VOLUNTEERING</small><p>I translated a physics problem involving helicopter models into a form that could be solved computationally.</p>':'<small>JUILLET 2025 · BÉNÉVOLAT</small><p>À partir d’un problème physique lié à des modèles d’hélicoptères, j’ai reformulé la question pour pouvoir la résoudre par le calcul informatique.</p>'))+
+ panel((en?'XP desktop · This portfolio':'Bureau XP · Ce portfolio'),(en?'I built this portfolio as an early 2000s desktop. You can move and resize windows, and your browser remembers where you leave shortcuts.<p>HTML · CSS · JavaScript · Odoo · GitHub Pages</p>':'J’ai organisé mon portfolio comme un bureau des années 2000. Les fenêtres se déplacent et se redimensionnent. Le navigateur mémorise la position des raccourcis.<p>HTML · CSS · JavaScript · Odoo · GitHub Pages</p>')+link(github+'/portfolio/tree/test-odoo',(en?'View source code':'Voir le code source')),true),
+ (en?'<h2>Background</h2>':'<h2>Mon parcours</h2>')+
+ panel((en?'Education':'Formation'),(en?'<strong>2025–2026 · ENSEEIHT, Toulouse</strong><br>First year of the engineering programme in computer science and telecommunications.<p><strong>2022–2025 · Lycée Leconte de Lisle</strong><br>MP2I and MPI preparatory classes on Réunion Island.</p><strong>2022 · Lycée Marguerite Jauzelon</strong><br>French baccalaureate in mathematics and computer science on Réunion Island (formerly Lycée Bellepierre).':'<strong>2025–2026 · ENSEEIHT, Toulouse</strong><br>Première année du cycle ingénieur en informatique et télécommunications.<p><strong>2022–2025 · Lycée Leconte de Lisle</strong><br>Classes préparatoires MP2I et MPI à La Réunion.</p><strong>2022 · Lycée Marguerite Jauzelon</strong><br>Baccalauréat général, spécialités mathématiques et numérique et sciences informatiques, à La Réunion (ancien lycée Bellepierre).'),true)+
+ panel((en?'Experience':'Expériences'),(en?'<strong>June – July 2026 · Developer</strong><br>Software architecture and development of a helicopter fleet management application.<p><strong>July 2025 · Volunteer modelling assistant</strong><br>I built a computational model of a physical problem. I learned to question my assumptions when a problem looks simple.</p><strong>June 2019 · Video editing intern at Zoorit</strong><br>I edited and subtitled advertisements and learned how the team coordinated its work and communicated.':'<strong>Juin – juillet 2026 · Développeur</strong><br>Architecture logicielle et développement d’une application de gestion de flotte d’hélicoptères.<p><strong>Juillet 2025 · Assistant en modélisation bénévole</strong><br>Modélisation informatique d’un problème physique. Cette expérience m’a appris à prendre du recul sur un problème en apparence simple.</p><strong>Juin 2019 · Stage en montage vidéo chez Zoorit</strong><br>Montage et sous-titrage de publicités. J’ai découvert comment une équipe coordonne son travail et les outils qu’elle utilise pour communiquer.'),true),
  '<h2>Contact</h2><p>Simon Thomas · ENSEEIHT, Toulouse</p><p><a href="mailto:'+email+'">'+email+'</a></p><p>'+link(linkedin,'LinkedIn · Simon Thomas')+'</p><p>'+link(github,'GitHub · SoulofMajin')+'</p>'+launch(5),
- '<h2>Fond d’écran</h2><p><button data-color="plaine">Colline verdoyante</button></p>'+['Sarcelle','Bleu marine','Prune','Ardoise'].map((s,i)=>'<button data-color="'+['#008080','#153769','#64395b','#38465b'][i]+'">'+s+'</button>').join(' '),
- '<h2>Mon CV</h2><p>Simon Thomas · 2026 · Permis B</p>'+['FR','EN'].map(lang=>'<div class="pdfrow">'+icon(5)+'<div><strong>'+(lang==='FR'?'Français':'English')+'</strong><br>'+link(pdf(lang),'Ouvrir le PDF')+' · <a href="'+pdf(lang)+'" download>Télécharger</a></div></div>').join('')
+ (en?'<h2>Wallpaper</h2><p><button data-color="plaine">Green hills</button></p>':'<h2>Fond d’écran</h2><p><button data-color="plaine">Colline verdoyante</button></p>')+[(en?'Teal':'Sarcelle'),(en?'Navy':'Bleu marine'),(en?'Plum':'Prune'),(en?'Slate':'Ardoise')].map((s,i)=>'<button data-color="'+['#008080','#153769','#64395b','#38465b'][i]+'">'+s+'</button>').join(' '),
+ (en?'<h2>My CV</h2><p>Simon Thomas · 2026 · Driving licence (B)</p>':'<h2>Mon CV</h2><p>Simon Thomas · 2026 · Permis B</p>')+['FR','EN'].map(lang=>'<div class="pdfrow">'+icon(5)+'<div><strong>'+(lang==='FR'?'Français':'English')+'</strong><br>'+link(pdf(lang),(en?'Open PDF':'Ouvrir le PDF'))+' · <a href="'+pdf(lang)+(en?'" download>Download</a></div></div>':'" download>Télécharger</a></div></div>')).join('')
  ];
  paths.push(paths[1]+'<circle cx="15" cy="13" r="5" fill="#bcefff" stroke-width="2"/><path d="M18 17l5 6" stroke-width="3"/>','<path fill="#101010" d="M1 3h22v18H1z"/><path stroke="white" d="M2 5h20M5 10l4 3-4 3m6 0h6"/>');
- apps.push('Explorateur','Terminal');contents.push('','');
+ apps.push((en?'Explorer':'Explorateur'),'Terminal');contents.push('','');
+ root.lang=en?'en':'fr';
+ paths.push('<path fill="#d2e7fa" d="M4 5h16l-2 17H6z"/><path fill="#fff" d="M3 3h18v3H3z"/><path stroke="#168545" stroke-width="2" d="M9 12l3-4 4 7H8l1-2"/>');
+ apps.push(en?'Recycle Bin':'Corbeille');
+ contents.push('<div class="missing"><strong>×</strong><h2>'+(en?'ERROR 404':'ERREUR 404')+'</h2><p>'+(en?'File not found. Even the bin is empty.':'Fichier introuvable. Même la corbeille est vide.')+'</p><button>OK</button></div>');
  root.className='ts98';
- root.innerHTML='<div class="area"><div class="shortcuts">'+apps.map((_,i)=>launch(i)).join('')+'</div></div><div class="launch" hidden>'+apps.map((_,i)=>launch(i)).join('')+'</div><div class="bar"><button class="start" aria-expanded="false">'+icon(0)+'démarrer</button><div class="tasks"></div><time></time></div>';
+ root.innerHTML='<div class="area"><div class="shortcuts">'+apps.map((_,i)=>launch(i)).join('')+'</div></div><div class="launch" hidden>'+apps.map((_,i)=>launch(i)).join('')+'</div><div class="bar"><button class="start" aria-expanded="false">'+icon(0)+(en?'start</button><div class="tasks"></div><time></time></div>':'démarrer</button><div class="tasks"></div><time></time></div>');
  const find=s=>root.querySelector(s), area=find('.area'),menu=find('.launch'),start=find('.start');
  let z=1;
  const windows=new Map();
@@ -56,6 +68,7 @@
    const rows=Math.max(1,Math.floor((area.clientHeight-6)/step));
    shortcuts.forEach((b,i)=>{
      const pos=positions[i];
+     if(i===8&&!pos&&area.clientWidth>500){fit(b,area.clientWidth-112,area.clientHeight-100);return}
      fit(b,pos?pos[0]*(area.clientWidth-b.offsetWidth):4+106*Math.floor(i/rows),
            pos?pos[1]*(area.clientHeight-b.offsetHeight):8+step*(i%rows));
    });
@@ -127,8 +140,8 @@
  const popup=document.createElement('div');
  popup.className='xp-popup';popup.hidden=true;root.append(popup);
  function dismiss(){popup.hidden=true}
- document.addEventListener('pointerdown',e=>{if(!popup.contains(e.target))dismiss()},true);
- document.addEventListener('keydown',e=>{if(e.key==='Escape')dismiss()});
+ listen('pointerdown',e=>{if(!popup.contains(e.target))dismiss()},true);
+ listen('keydown',e=>{if(e.key==='Escape')dismiss()});
  area.oncontextmenu=e=>{
    if(e.target.closest('.paper'))return;
    e.preventDefault();
@@ -143,11 +156,11 @@
      focus(w);
      w.querySelectorAll('.title button').forEach(b=>option(b.getAttribute('aria-label'),()=>b.click()));
    }else{
-     if(selected.size>1&&(!shortcut||selected.has(shortcut)))option("Ouvrir la sélection",()=>selected.forEach(v=>openApp(+v.dataset.app)));
-     if(shortcut)option('Ouvrir — '+apps[shortcut.dataset.app],()=>openApp(+shortcut.dataset.app));
-     option('Réorganiser les icônes',()=>{positions={};save();arrange()});
-     option('Afficher le bureau',()=>windows.forEach(v=>hide(v)));
-     option('Propriétés d’affichage',()=>openApp(4));
+     if(selected.size>1&&(!shortcut||selected.has(shortcut)))option((en?"Open selection":"Ouvrir la sélection"),()=>selected.forEach(v=>openApp(+v.dataset.app)));
+     if(shortcut)option((en?'Open — ':'Ouvrir — ')+apps[shortcut.dataset.app],()=>openApp(+shortcut.dataset.app));
+     option((en?'Arrange icons':'Réorganiser les icônes'),()=>{positions={};save();arrange()});
+     option((en?'Show desktop':'Afficher le bureau'),()=>windows.forEach(v=>hide(v)));
+     option((en?'Display settings':'Propriétés d’affichage'),()=>openApp(4));
    }
    popup.hidden=false;
    const r=root.getBoundingClientRect();
@@ -191,24 +204,59 @@
    const top=[...windows.values()].filter(v=>!v.hidden).sort((a,b)=>b.style.zIndex-a.style.zIndex)[0];
    if(top)focus(top);
  }
- const prefs={theme:'Luna',background:'plaine',login:true,boot:true,recent:[]};
- try{Object.assign(prefs,JSON.parse(localStorage.getItem('tsXP2')))}catch{}
- function persist(){try{localStorage.setItem('tsXP2',JSON.stringify(prefs))}catch{}}
  function apply(){
    root.dataset.theme=prefs.theme;
    area.style.background=prefs.background==='plaine'?'':prefs.background;
    persist();
  }
  apply();
+ const modeLabel=en?'Recruiter view':'Mode recruteur';
+ contents[0]+='<p><button class="directView">'+modeLabel+'</button></p>';
+ const languageLabel=en?'Language':'Langue';
+ const language='<label>'+languageLabel+' <select class="language"><option value="fr">Français</option><option value="en">English</option></select></label>';
+ function bindLanguage(el){
+   const select=el.querySelector('.language');
+   select.value=root.lang;
+   select.onchange=()=>{
+     prefs.lang=select.value;persist();
+     observer.disconnect();events.abort();clearInterval(timer);
+     const next=root.cloneNode(false);next.className='';root.replaceWith(next);
+     mount(true);
+   };
+ }
+ const resume=document.createElement('div');
+ resume.className='resume';resume.hidden=true;root.append(resume);
+ function showResume(enabled){
+   prefs.recruiter=enabled;persist();
+   menu.hidden=true;cal.hidden=true;dismiss();start.setAttribute('aria-expanded','false');
+   area.inert=enabled;find('.bar').inert=enabled;
+   resume.hidden=!enabled;
+   if(!enabled){
+     if(!windows.size)openApp(0);
+     return;
+   }
+   const section=(i,title)=>'<section><h2>'+title+'</h2>'+contents[i].replace(/^<h2>.*?<\/h2>/,'')+'</section>';
+   resume.innerHTML='<div class="sheet"><div class="toolbar"><button class="back">← '+(en?'XP desktop':'Bureau XP')+'</button>'+language+'</div>'+
+     '<div class="identity"><small>ENSEEIHT · TOULOUSE</small><h1>Simon Thomas</h1><strong>'+(en?'Computer science and telecommunications student':'Étudiant en informatique et télécommunications')+'</strong><p><a href="mailto:'+email+'">'+email+'</a> · '+link(linkedin,'LinkedIn')+' · '+link(github,'GitHub')+'</p>'+
+     [en?'EN':'FR',en?'FR':'EN'].map(l=>'<a class="doc" target="_blank" rel="noopener" href="'+pdf(l)+'">CV '+l+' · PDF</a>').join('')+'</div>'+
+     '<div class="summary">'+contents[0].slice(contents[0].indexOf('<p>'))+'</div>'+
+     section(2,apps[2])+section(1,apps[1])+'</div>';
+   resume.querySelector('.links').remove();
+   resume.querySelector('.directView').parentNode.remove();
+   resume.querySelectorAll('details').forEach(d=>d.open=true);
+   resume.querySelector('.back').onclick=()=>showResume(false);
+   bindLanguage(resume);resume.scrollTop=0;
+   resume.querySelector('.back').focus({preventScroll:true});
+ }
  const avatar='<span class="avatar">ST</span>';
  function buildMenu(){
    const list=ids=>ids.map(launch).join('');
-   menu.innerHTML='<div class="user">'+avatar+'Simon Thomas</div><div class="columns"><div>'+list([6,7,5])+'<hr><strong>Récents</strong>'+list(prefs.recent.filter(n=>Number.isInteger(n)&&n>=0&&n<8))+
-   (prefs.recent.length?'':'<p>Aucune ouverture</p>')+'</div><div>'+list([0,1,2,3,4])+'</div></div><button class="session">Changer de session</button>';
-   menu.querySelector('.session').onclick=()=>welcome(false,true);
+   menu.innerHTML='<div class="user">'+avatar+'Simon Thomas</div><div class="columns"><div>'+list([6,7,5])+(en?'<hr><strong>Recent</strong>':'<hr><strong>Récents</strong>')+list(prefs.recent.filter(n=>Number.isInteger(n)&&n>=0&&n<8))+
+   (prefs.recent.length?'':(en?'<p>No recent apps</p>':'<p>Aucune ouverture</p>'))+'</div><div>'+list([0,1,2,3,4,8])+'</div></div><button class="session">'+modeLabel+'</button>';
+   menu.querySelector('.session').onclick=()=>showResume(true);
  }
  buildMenu();
- function welcome(boot,login){
+ function welcome(boot){
    cal.hidden=true;dismiss();start.setAttribute('aria-expanded','false');const screen=document.createElement('div');screen.className='welcome';
    root.append(screen);area.inert=true;find('.bar').inert=true;menu.hidden=true;
    let timer;
@@ -216,38 +264,31 @@
      clearTimeout(timer);screen.remove();area.inert=false;find('.bar').inert=false;
      openApp(0);
    }
-   function choose(){
-     clearTimeout(timer);
-     if(!login)return enter();
-     screen.classList.add('signin');
-     screen.innerHTML='<div class="brand">Simon <em>xp</em><small>Portfolio personnel</small></div><div class="account"><button>'+avatar+'Simon Thomas →</button><label><input type="checkbox"> Ne plus afficher cet écran</label></div>';
-     screen.querySelector('input').checked=!prefs.login;
-     screen.querySelector('input').onchange=e=>{prefs.login=!e.target.checked;persist()};
-     screen.querySelector('button').onclick=enter;
-     screen.querySelector('button').focus({preventScroll:true});
-   }
-   if(!boot)return choose();
-   screen.innerHTML='<div class="brand">Simon <em>xp</em><small>Édition portfolio</small></div><progress aria-label="Démarrage"></progress><button>Passer</button>';
-   screen.querySelector('button').onclick=choose;
-   timer=setTimeout(choose,matchMedia('(prefers-reduced-motion: reduce)').matches?100:1400);
+     if(!boot)return enter();
+   screen.innerHTML=(en?'<div class="brand">Simon <em>xp</em><small>Portfolio edition</small></div><progress aria-label="Starting up"></progress><button>Skip</button>':'<div class="brand">Simon <em>xp</em><small>Édition portfolio</small></div><progress aria-label="Démarrage"></progress><button>Passer</button>');
+   screen.querySelector('button').onclick=enter;
+   timer=setTimeout(enter,matchMedia('(prefers-reduced-motion: reduce)').matches?100:1400);
  }
  function settings(el){
-   el.insertAdjacentHTML('afterbegin','<h2>Apparence</h2><p><label>Thème XP <select><option>Luna</option><option>Argent</option><option>Olive</option></select></label></p>');
-   const theme=el.querySelector('select');theme.value=prefs.theme;
+   el.insertAdjacentHTML('afterbegin',(en?'<h2>Appearance</h2><p><label>XP theme <select><option>Luna</option><option value="Argent">Silver</option><option>Olive</option></select></label></p>':'<h2>Apparence</h2><p><label>Thème XP <select><option>Luna</option><option value="Argent">Argent</option><option>Olive</option></select></label></p>'));
+   const theme=el.querySelector('select');
+   el.insertAdjacentHTML('afterbegin','<div class="controls">'+language+'<button class="recruit">'+modeLabel+'</button></div>');
+   bindLanguage(el);el.querySelector('.recruit').onclick=()=>showResume(true);
+   theme.value=prefs.theme;
    theme.onchange=()=>{prefs.theme=theme.value;apply()};
-   for(const [key,label] of [['boot','Écran de démarrage'],['login','Écran de connexion']]){
+   for(const [key,label] of [['boot',(en?'Startup screen':'Écran de démarrage')],]){
      const row=document.createElement('p');row.innerHTML='<label><input type="checkbox"> '+label+'</label>';
      const input=row.querySelector('input');input.checked=prefs[key];input.onchange=()=>{prefs[key]=input.checked;persist()};el.append(row);
    }
  }
  const clock=find('time'),cal=document.createElement('div');cal.className='calendar';cal.hidden=true;root.append(cal);
- clock.tabIndex=0;clock.setAttribute('role','button');clock.setAttribute('aria-label','Calendrier');
+ clock.tabIndex=0;clock.setAttribute('role','button');clock.setAttribute('aria-label',(en?'Calendar':'Calendrier'));
  let month;
  function calendar(){
    const today=new Date(),y=month.getFullYear(),m=month.getMonth();
-   cal.innerHTML='<div><button aria-label="Mois précédent">‹</button><b>'+month.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})+'</b><button aria-label="Mois suivant">›</button></div><section></section><button>Aujourd’hui</button>';
+   cal.innerHTML=(en?'<div><button aria-label="Previous month">‹</button><b>':'<div><button aria-label="Mois précédent">‹</button><b>')+month.toLocaleDateString((en?'en-GB':'fr-FR'),{month:'long',year:'numeric'})+(en?'</b><button aria-label="Next month">›</button></div><section></section><button>Today</button>':'</b><button aria-label="Mois suivant">›</button></div><section></section><button>Aujourd’hui</button>');
    const grid=cal.querySelector('section');
-   grid.innerHTML='L M M J V S D'.split(' ').map(s=>'<b>'+s+'</b>').join('')+'<span></span>'.repeat((month.getDay()+6)%7);
+   grid.innerHTML=(en?'M T W T F S S':'L M M J V S D').split(' ').map(s=>'<b>'+s+'</b>').join('')+'<span></span>'.repeat((month.getDay()+6)%7);
    for(let i=1;i<=new Date(y,m+1,0).getDate();i++){
      const d=document.createElement('span');d.textContent=i;
      if(today.toDateString()===new Date(y,m,i).toDateString())d.className='today';
@@ -257,13 +298,15 @@
  }
  clock.onclick=()=>{const d=new Date();month=new Date(d.getFullYear(),d.getMonth(),1);calendar();cal.hidden=!cal.hidden};
  clock.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();clock.click()}};
- document.addEventListener('pointerdown',e=>{
+ listen('pointerdown',e=>{
    if(!cal.contains(e.target)&&!clock.contains(e.target))cal.hidden=true;
    if(!menu.contains(e.target)&&!start.contains(e.target)){menu.hidden=true;start.setAttribute('aria-expanded','false')}
  });
- document.addEventListener('keydown',e=>{if(e.key==='Escape')cal.hidden=true});
+ listen('keydown',e=>{if(e.key==='Escape')cal.hidden=true});
  // Les deux applications parcourent uniquement les données du portfolio.
- const folders={Bureau:{Documents:'Documents',Projets:'Projets',Parcours:'Parcours',Profil:0,Contact:3},
+ const folders=en?{Desktop:{Documents:'Documents',Projects:'Projects',Background:'Background',Profile:0,Contact:3},
+ Documents:{'CV_FR.pdf':'FR','CV_EN.pdf':'EN'},Projects:{Fleet:[1,0],Modelling:[1,1],Portfolio:[1,2]},
+ Background:{Education:[2,0],Experience:[2,1]}}:{Bureau:{Documents:'Documents',Projets:'Projets',Parcours:'Parcours',Profil:0,Contact:3},
  Documents:{'CV_FR.pdf':'FR','CV_EN.pdf':'EN'},Projets:{Flotte:[1,0],Modelisation:[1,1],Portfolio:[1,2]},
  Parcours:{Formation:[2,0],Experiences:[2,1]}};
  function visit(file){
@@ -276,16 +319,17 @@
      fit(el.parentNode);el.scrollTop+=d.getBoundingClientRect().top-el.getBoundingClientRect().top-10;
    }
  }
- const locationName=f=>'C:\\Bureau'+(f==='Bureau'?'':'\\'+f);
+ const home=en?'Desktop':'Bureau';
+ const locationName=f=>'C:\\'+home+(f===home?'':'\\'+f);
  function explorer(el){
-   let history=['Bureau'],at=0;
+   let history=[home],at=0;
    function go(folder){history=history.slice(0,at+1);history.push(folder);at++;render()}
    function render(){
      const folder=history[at];
-     el.innerHTML='<div class="xpnav"><button aria-label="Précédent">←</button><button aria-label="Suivant">→</button><button aria-label="Dossier parent">↑</button><code>'+locationName(folder)+'</code></div><div class="files"></div>';
+     el.innerHTML=(en?'<div class="xpnav"><button aria-label="Back">←</button><button aria-label="Forward">→</button><button aria-label="Up one level">↑</button><code>':'<div class="xpnav"><button aria-label="Précédent">←</button><button aria-label="Suivant">→</button><button aria-label="Dossier parent">↑</button><code>')+locationName(folder)+'</code></div><div class="files"></div>';
      const [back,next,up]=el.querySelectorAll('button');
-     back.disabled=!at;next.disabled=at===history.length-1;up.disabled=folder==='Bureau';
-     back.onclick=()=>{at--;render()};next.onclick=()=>{at++;render()};up.onclick=()=>go('Bureau');
+     back.disabled=!at;next.disabled=at===history.length-1;up.disabled=folder===home;
+     back.onclick=()=>{at--;render()};next.onclick=()=>{at++;render()};up.onclick=()=>go(home);
      for(const [name,file] of Object.entries(folders[folder])){
        const dir=Object.hasOwn(folders,file);
        const b=document.createElement('button');
@@ -297,12 +341,12 @@
    render();
  }
  function terminal(el,w){
-   el.innerHTML='<div class="output" role="log"></div><form><span></span><input aria-label="Commande" autocomplete="off" spellcheck="false"></form>';
+   el.innerHTML=(en?'<div class="output" role="log"></div><form><span></span><input aria-label="Command" autocomplete="off" spellcheck="false"></form>':'<div class="output" role="log"></div><form><span></span><input aria-label="Commande" autocomplete="off" spellcheck="false"></form>');
    const [out,form]=el.children,input=form.querySelector('input'),prompt=form.firstChild;
-   let cwd='Bureau',history=[],at=0;
+   let cwd=home,history=[],at=0;
    const commands=['help','dir','cd','open','whoami','skills','projects','education','experience','contact','cv','github','cls','exit'];
    function print(line){out.append(document.createTextNode(line+'\n'))}
-   print('Simon XP — Terminal du portfolio\nTapez help pour afficher les commandes.');
+   print((en?'Simon XP — Portfolio terminal\nType help to list commands.':'Simon XP — Terminal du portfolio\nTapez help pour afficher les commandes.'));
    function ready(){prompt.textContent=locationName(cwd)+'>';el.scrollTop=el.scrollHeight}
    ready();input.focus({preventScroll:true});
    const names=()=>Object.keys(folders[cwd]);
@@ -322,15 +366,15 @@
      const [cmd,arg='']=raw.toLowerCase().split(/\s+/);
      const file=folders[cwd][names().find(n=>n.toLowerCase()===arg)];
      switch(cmd){
-       case 'help':print('dir · lister les fichiers\ncd Dossier · entrer | cd .. · remonter\nopen Nom · ouvrir un élément\nwhoami · skills · projects · education\nexperience · contact · cv [fr/en] · github\ncls · effacer | exit · fermer');break;
+       case 'help':print((en?'dir · list files\ncd Folder · enter | cd .. · go up\nopen Name · open an item\nwhoami · skills · projects · education\nexperience · contact · cv [fr/en] · github\ncls · clear | exit · close':'dir · lister les fichiers\ncd Dossier · entrer | cd .. · remonter\nopen Nom · ouvrir un élément\nwhoami · skills · projects · education\nexperience · contact · cv [fr/en] · github\ncls · effacer | exit · fermer'));break;
        case 'dir':print(names().join('   '));break;
        case 'cd':case 'open':
-         if(arg==='..'||arg==='/')cwd='Bureau';
+         if(arg==='..'||arg==='/')cwd=home;
          else if(Object.hasOwn(folders,file))cwd=file;
          else if(cmd==='open'&&file!==undefined)visit(file);
-         else print('Élément introuvable. Tapez dir.');break;
+         else print((en?'Item not found. Type dir.':'Élément introuvable. Tapez dir.'));break;
        case 'whoami':print('Simon Thomas · ENSEEIHT · Toulouse');break;
-       case 'skills':print('Python, Java, C, OCaml, Ada, SQL · Notions de Rust');break;
+       case 'skills':print((en?'Python, Java, C, OCaml, Ada, SQL · Basic Rust':'Python, Java, C, OCaml, Ada, SQL · Notions de Rust'));break;
        case 'projects':visit(1);break;
        case 'education':visit([2,0]);break;
        case 'experience':visit([2,1]);break;
@@ -339,7 +383,7 @@
        case 'cv':visit(['fr','en'].includes(arg)?arg.toUpperCase():5);break;
        case 'cls':out.replaceChildren();break;
        case 'exit':hide(w,true);return;
-       default:print('Commande inconnue. Tapez help.');
+       default:print((en?'Unknown command. Type help.':'Commande inconnue. Tapez help.'));
      }
      ready();
    };
@@ -352,9 +396,11 @@
    if(windows.has(id)){const v=windows.get(id);focus(v);if(!v.classList.contains('full'))fit(v);if(i===7)v.querySelector('input').focus({preventScroll:true});return}
    const w=document.createElement('div');
    w.id=id;w.className='win';w.setAttribute('role','region');w.setAttribute('aria-label',apps[i]);
-   w.innerHTML='<div class="title">'+icon(i)+'<b>'+apps[i]+'</b><button aria-label="Réduire">−</button><button aria-label="Agrandir">□</button><button aria-label="Fermer">×</button></div><div class="paper">'+contents[i]+'</div>';
+   w.innerHTML='<div class="title">'+icon(i)+'<b>'+apps[i]+(en?'</b><button aria-label="Minimise">−</button><button aria-label="Maximise">□</button><button aria-label="Close">×</button></div><div class="paper">':'</b><button aria-label="Réduire">−</button><button aria-label="Agrandir">□</button><button aria-label="Fermer">×</button></div><div class="paper">')+contents[i]+'</div>';
    area.append(w);grips(w);
    const paper=w.querySelector('.paper');
+   if(i===0)paper.querySelector('.directView').onclick=()=>showResume(true);
+   if(i===8)paper.querySelector('button').onclick=()=>hide(w,true);
    if(i===4)settings(paper);
    if(i===6)explorer(paper);
    if(i===7)terminal(paper,w);
@@ -367,7 +413,7 @@
    fit(w,(area.clientWidth-w.offsetWidth)/2+offset,(area.clientHeight-w.offsetHeight)/2+offset);
    w.task.onclick=()=>w.classList.contains('active')?hide(w):openApp(i);
    min.onclick=()=>hide(w);exit.onclick=()=>hide(w,true);
-   max.onclick=()=>{const full=w.classList.toggle('full');max.setAttribute('aria-label',full?'Restaurer':'Agrandir');if(!full)fit(w)};
+   max.onclick=()=>{const full=w.classList.toggle('full');max.setAttribute('aria-label',full?(en?'Restore':'Restaurer'):(en?'Maximise':'Agrandir'));if(!full)fit(w)};
    t.ondblclick=e=>{if(!e.target.closest('button'))max.click()};
    w.onpointerdown=()=>focus(w);
    t.onpointerdown=e=>{
@@ -403,8 +449,11 @@
      e.preventDefault();selected.forEach(v=>openApp(+v.dataset.app));
    }
  };
- new ResizeObserver(()=>{arrange();dismiss();windows.forEach(w=>{if(!w.hidden&&!w.classList.contains('full'))fit(w)})}).observe(area);
- function tick(){find('time').textContent=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}
+ const observer=new ResizeObserver(()=>{arrange();dismiss();windows.forEach(w=>{if(!w.hidden&&!w.classList.contains('full'))fit(w)})});observer.observe(area);
+ function tick(){find('time').textContent=new Date().toLocaleTimeString((en?'en-GB':'fr-FR'),{hour:'2-digit',minute:'2-digit'})}
  tick();const timer=setInterval(()=>root.isConnected?tick():clearInterval(timer),10000);
- welcome(prefs.boot,prefs.login);
+ if(prefs.recruiter)showResume(true);
+ else if(refresh)openApp(4);
+ else welcome(prefs.boot);
+ }
 })();

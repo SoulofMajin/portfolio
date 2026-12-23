@@ -139,7 +139,7 @@ body:not(.editor_enable):not(:has(.o_main_navbar)):has(#wrap #ts-test.ts98) #wra
  & .marquee{position:absolute;background:#3087fa55;border:1px solid #1859bb;pointer-events:none}
  & .launch{width:min(410px,100%);padding:3px;z-index:4}
  & .launch:before{display:none}
- & .user,& .account button{display:flex;gap:12px;align-items:center;color:white;padding:10px;font:bold 19px Tahoma,Arial;text-shadow:1px 1px 2px #123}
+ & .user{display:flex;gap:12px;align-items:center;color:white;padding:10px;font:bold 19px Tahoma,Arial;text-shadow:1px 1px 2px #123}
  & .avatar{background:linear-gradient(#78c7ff,#2852a0);border:2px solid white;box-shadow:1px 2px 5px #0036;border-radius:6px;padding:8px;color:white}
  & .columns{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid orange;background:white}
  & .columns>div+div{background:#dcecff;border-left:1px solid #93b4df}
@@ -154,10 +154,6 @@ body:not(.editor_enable):not(:has(.o_main_navbar)):has(#wrap #ts-test.ts98) #wra
  & .brand small{display:block;color:white;letter-spacing:1px;font:18px Tahoma,Arial}
  & .welcome progress{accent-color:#3386ff}
  & .welcome button{color:white;background:#ffffff14;border:1px solid #ffffff70;border-radius:8px}
- & .signin{background:radial-gradient(circle at 20% 5%,#99bfff,#5785df 50%,#446bc6);border-block:7vh solid #123897;flex-direction:row}
- & .account{padding:42px;border-left:1px solid #fff9}
- & .account button{background:linear-gradient(90deg,#103598,transparent);margin-bottom:20px}
- & .account label{font:14px Tahoma,Arial}
  & time{cursor:pointer}
  & .calendar{position:absolute;bottom:40px;right:2px;background:#fff;border:3px solid var(--frame);padding:10px;width:min(290px,100%);box-shadow:3px 4px 8px #0004;z-index:3;text-align:center}
  & .calendar div,.xpnav{display:flex;align-items:center;gap:4px;justify-content:space-between}
@@ -175,9 +171,27 @@ body:not(.editor_enable):not(:has(.o_main_navbar)):has(#wrap #ts-test.ts98) #wra
  & #ts-app-7 form{display:flex;flex-wrap:wrap}
  & #ts-app-7 input{font:inherit;background:transparent;color:white;border:0;outline:none;flex:1;min-width:80px;padding:0}
  @media(max-width:680px){
- & .signin{flex-direction:column}
- & .account{border:0;border-top:1px solid #fff8;padding:22px 0}
  & .tasks{overflow-x:auto}
  & .tasks button{min-width:26px}
  }
+}
+#ts-test.ts98 {
+ & .controls,& .toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-bottom:18px}
+ & select{color:#19375c;background:white;padding:5px;border:1px solid #879fc0;border-radius:3px}
+ & .missing{text-align:center}
+ & .missing strong{display:inline-block;background:radial-gradient(at 35% 20%,#ff9982,#d30e06 65%);color:white;border:2px solid white;border-radius:50%;font:bold 46px/54px Arial;width:58px;box-shadow:1px 2px 3px #888;margin-bottom:12px}
+ & .missing button{width:90px}
+ & .resume{position:absolute;inset:0;overflow:auto;z-index:10;background:#ecf2f8;color:#21364c;font:16px/1.6 Arial,sans-serif;overflow-wrap:anywhere;overscroll-behavior:contain}
+ & .sheet{background:white;max-width:920px;margin:auto;padding:clamp(18px,5vw,58px);min-height:100%}
+ & .toolbar button,& .doc{background:#154d86;color:white;border-radius:5px;padding:8px 14px;text-decoration:none;display:inline-block}
+ & .identity{padding:24px 0;border-block:1px solid #c8d6e4}
+ & .identity h1{font-size:clamp(32px,5vw,54px);margin:7px 0}
+ & .identity a:not(.doc),& .resume section a{color:#115a91}
+ & .identity .doc{color:white;margin:4px 10px 0 0}
+ & .doc:hover,& .toolbar button:hover{background:#073766}
+ & .resume h2{margin:28px 0 12px}
+ & .resume summary{font-weight:bold;cursor:pointer;color:#153e69;margin:10px 0}
+ & .resume details{border-bottom:1px solid #dfe7ef;padding:4px 0 10px}
+ & .resume details div{padding-left:16px}
+ & .resume details p{margin:10px 0}
 }
