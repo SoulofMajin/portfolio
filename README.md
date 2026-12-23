@@ -15,3 +15,7 @@
 Depuis la racine, exécuter `python3 -m http.server 8000`, puis ouvrir http://localhost:8000/. Sur ordinateur, double-cliquer sur un raccourci. Sur mobile, toucher une fois.
 
 GitHub Pages publie la branche `test-odoo`. Odoo charge les ressources depuis cette publication. Le dossier `gridmind/` héberge la démonstration et son archive téléchargeable.
+
+## Licence
+
+La [licence MIT](LICENSE) couvre le code original de Simon Thomas. Les CV, données personnelles, photos, illustrations, présentations et ressources de tiers sont exclus de cette licence.

@@ -23,15 +23,32 @@
  const apps=[(en?'My profile':'Mon profil'),(en?'Projects':'Mes projets'),(en?'Background':'Mon parcours'),'Contact',(en?'Display':'Affichage'),(en?'My CV':'Mon CV')];
  const link=(url,label)=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+label+'</a>';
  const launch=i=>'<button data-app="'+i+'">'+icon(i)+apps[i]+'</button>';
- const pdf=lang=>new URL('CV_SimonT_2026_'+lang+'.pdf',base).href;
+ const pdf=lang=>new URL('CV_SimonT_2026_'+lang+'.pdf?v=2026b',base).href;
  const email='simon.thomas@etu.toulouse-inp.fr';
  const linkedin='https://www.linkedin.com/in/simon-thomas-8b5b74386';
  const panel=(name,body,expanded=false)=>'<details '+(expanded?'open':'')+'><summary>'+name+'</summary><div>'+body+'</div></details>';
+ const favicon=document.createElement('link');
+ favicon.rel='icon';
+ favicon.href=new URL('../favicon.svg',base).href;
+ document.head.append(favicon);
+ const job=en?"I reviewed client expectations and clarified the requirements for a report. I helped design the software architecture and developed a helicopter fleet management application.":"J’ai analysé les attentes du client et clarifié les spécifications en vue de rédiger un rapport. J’ai contribué à l’architecture logicielle et développé une application de gestion de flotte d’hélicoptères.";
+ const groups=[
+   [en?'Programming':'Programmation', ['Python','C','OCaml','Java','SQL','Ada','Rust'].map((name,i)=>{
+     const level=[3,3,3,2,2,1,1][i];
+     return [name,(en?['Intermediate','Good','Advanced']:['Moyen','Bon','Très bon'])[level-1],level/3];
+   })],
+   [en?'Languages':'Langues',[[en?'English':'Anglais','B2',.75],[en?'Spanish':'Espagnol',en?'School level':'Scolaire',.5],[en?'Japanese':'Japonais',en?'Beginner':'Notions',.25]]]
+ ];
+ const tools=[[en?'Project management':'Gestion de projet','Odoo'],[en?'Version control':'Gestion de versions','Git Bash · GitHub'],[en?'Error monitoring':'Suivi des erreurs','Sentry'],['Infrastructure',en?'Docker · Virtualization':'Docker · Virtualisation'],[en?'Assisted development':'Développement assisté',en?'AI agent orchestration':'Pilotage d’agents IA']];
+ const skills=groups.map(([title,rows])=>'<p><strong>'+title+'</strong></p>'+rows.map(([name,label,value])=>
+   '<div style="display:flex;align-items:center;gap:6px;margin:6px 0">'+name+'<progress style="width:0;flex:1;accent-color:#00857d" aria-label="'+name+'" value="'+value+'" max="1"></progress>'+label+'</div>').join('')).join('')+
+   tools.map(([title,name])=>'<p><strong>'+title+'</strong><br>'+name+'</p>').join('');
+ const skillText=groups.flatMap(([,rows])=>rows.map(([name,label])=>name+' · '+label)).concat(tools.map(row=>row.join(' · '))).join('\n');
  const contents=[
  '<div class="intro">'+icon(0)+'<div><small>ENSEEIHT · TOULOUSE</small><h1>Simon Thomas</h1></div></div>'+
  (en?'<p>I study computer science and telecommunications at ENSEEIHT after preparatory studies on Réunion Island. I enjoy learning with a team and following software from design to delivery.</p>':'<p>J’étudie l’informatique et les télécommunications à l’ENSEEIHT, après une prépa scientifique à La Réunion. J’aime apprendre en équipe et comprendre comment un logiciel passe de la conception à la livraison.</p>')+
  '<div class="links">'+launch(1)+launch(2)+launch(5)+launch(3)+'</div>'+
- panel((en?'Skills and languages':'Compétences et langues'),(en?'<strong>Programming</strong><br>Python, Java, C, OCaml, Ada and SQL. Basic Rust.<p><strong>Languages</strong><br>Professional English, school-level Spanish and basic Japanese.</p>':'<strong>Programmation</strong><br>Python, Java, C, OCaml, Ada et SQL. Notions de Rust.<p><strong>Langues</strong><br>Anglais professionnel, espagnol scolaire et notions de japonais.</p>'))+
+ panel(en?'Skills and languages':'Compétences et langues',skills)+
  panel((en?'Interests and travel':'Loisirs et voyages'),(en?'I enjoy basketball, cooking and music.<p>I have travelled to Spain, Andorra, England, South Africa, Mauritius and Madagascar.</p>':'J’aime le basket-ball, la cuisine et la musique.<p>J’ai voyagé en Espagne, en Andorre, en Angleterre, en Afrique du Sud, à Maurice et à Madagascar.</p>')),
  (en?'<h2>Projects</h2>':'<h2>Mes projets</h2>')+
  panel('GridMind · Q-learning &amp; Deep Q-learning',
@@ -43,14 +60,15 @@
  panel(en?'Procedural landscapes and animal simulation':'Génération procédurale et simulation animale',
  en?'<small>TEAM PROJECT · JAVA · SWING · PRIVATE REPOSITORY</small><p>Our team built a terrain generator with two ways to divide a map into biomes, Voronoi regions and flood fill. The simulation tracks animal populations as individuals move, feed and reproduce. I contributed to the 2D animal prototype.</p>':'<small>PROJET COLLECTIF · JAVA · SWING · DÉPÔT PRIVÉ</small><p>Notre équipe a développé un générateur de paysages. On peut comparer deux méthodes de découpage en biomes, les diagrammes de Voronoï et le remplissage par propagation. J’ai contribué au prototype 2D avec animaux. La simulation permet de suivre les effectifs par espèce au fil des déplacements, des repas et des naissances.</p>',true)+
  panel((en?'XP desktop · This portfolio':'Bureau XP · Ce portfolio'),(en?'I built this portfolio as an early 2000s desktop. You can move and resize windows, and your browser remembers where you leave shortcuts.<p>HTML · CSS · JavaScript · Odoo · GitHub Pages</p>':'J’ai organisé mon portfolio comme un bureau des années 2000. Les fenêtres se déplacent et se redimensionnent. Le navigateur mémorise la position des raccourcis.<p>HTML · CSS · JavaScript · Odoo · GitHub Pages</p>')+link(github+'/portfolio/tree/test-odoo',(en?'View source code':'Voir le code source')),true)+
- panel((en?'Helicopter fleet management':'Gestion d’une flotte d’hélicoptères'),(en?'<small>JUNE – JULY 2026</small><p>I helped design the software architecture and developed an application to manage a helicopter fleet. I followed the project through to delivery.</p>':'<small>JUIN – JUILLET 2026</small><p>J’ai contribué à la conception de l’architecture logicielle et développé une application pour gérer une flotte d’hélicoptères. J’ai ainsi suivi le projet jusqu’à sa livraison.</p>'),true)+
+ panel(en?'Helicopter fleet management':'Gestion d’une flotte d’hélicoptères','<small>'+(en?'INTERNSHIP · JUNE – JULY 2026':'STAGE · JUIN – JUILLET 2026')+'</small><p>'+job+'</p>',true)+
  panel((en?'Physical modelling':'Modélisation physique'),(en?'<small>JULY 2025 · VOLUNTEERING</small><p>I translated a physics problem involving helicopter models into a form that could be solved computationally.</p>':'<small>JUILLET 2025 · BÉNÉVOLAT</small><p>À partir d’un problème physique lié à des modèles d’hélicoptères, j’ai reformulé la question pour pouvoir la résoudre par le calcul informatique.</p>')),
  (en?'<h2>Background</h2>':'<h2>Mon parcours</h2>')+
  panel((en?'Education':'Formation'),(en?'<strong>2025–2026 · ENSEEIHT, Toulouse</strong><br>First year of the engineering programme in computer science and telecommunications.<p><strong>2022–2025 · Lycée Leconte de Lisle</strong><br>MP2I and MPI preparatory classes on Réunion Island.</p><strong>2022 · Lycée Marguerite Jauzelon</strong><br>French baccalaureate in mathematics and computer science on Réunion Island (formerly Lycée Bellepierre).':'<strong>2025–2026 · ENSEEIHT, Toulouse</strong><br>Première année du cycle ingénieur en informatique et télécommunications.<p><strong>2022–2025 · Lycée Leconte de Lisle</strong><br>Classes préparatoires MP2I et MPI à La Réunion.</p><strong>2022 · Lycée Marguerite Jauzelon</strong><br>Baccalauréat général, spécialités mathématiques et numérique et sciences informatiques, à La Réunion (ancien lycée Bellepierre).'),true)+
- panel((en?'Experience':'Expériences'),(en?'<strong>June – July 2026 · Developer</strong><br>Software architecture and development of a helicopter fleet management application.<p><strong>July 2025 · Volunteer modelling assistant</strong><br>I built a computational model of a physical problem. I learned to question my assumptions when a problem looks simple.</p><strong>June 2019 · Video editing intern at Zoorit</strong><br>I edited and subtitled advertisements and learned how the team coordinated its work and communicated.':'<strong>Juin – juillet 2026 · Développeur</strong><br>Architecture logicielle et développement d’une application de gestion de flotte d’hélicoptères.<p><strong>Juillet 2025 · Assistant en modélisation bénévole</strong><br>Modélisation informatique d’un problème physique. Cette expérience m’a appris à prendre du recul sur un problème en apparence simple.</p><strong>Juin 2019 · Stage en montage vidéo chez Zoorit</strong><br>Montage et sous-titrage de publicités. J’ai découvert comment une équipe coordonne son travail et les outils qu’elle utilise pour communiquer.'),true),
+ panel(en?'Experience':'Expériences','<strong>'+(en?'June – July 2026 · Software development internship':'Juin – juillet 2026 · Stage en développement logiciel')+'</strong><p>'+job+'</p>'+(en?'<strong>July 2025 · Volunteer modelling assistant</strong><p>I modelled a physics problem involving helicopters for numerical analysis.</p>':'<strong>Juillet 2025 · Assistant en modélisation bénévole</strong><p>J’ai reformulé un problème physique lié aux hélicoptères pour le résoudre par le calcul numérique.</p>'),true)+
+ panel(en?'Personal and team projects':'Projets personnels et collectifs','<p>GridMind · Berlekamp · '+(en?'Animal simulation · XP desktop':'Simulation animale · Bureau XP')+'</p>',true),
  '<h2>Contact</h2><p>Simon Thomas · ENSEEIHT, Toulouse</p><p><a href="mailto:'+email+'">'+email+'</a></p><p>'+link(linkedin,'LinkedIn · Simon Thomas')+'</p><p>'+link(github,'GitHub · SoulofMajin')+'</p>'+launch(5),
  (en?'<h2>Wallpaper</h2><p><button data-color="plaine">Green hills</button></p>':'<h2>Fond d’écran</h2><p><button data-color="plaine">Colline verdoyante</button></p>')+[(en?'Teal':'Sarcelle'),(en?'Navy':'Bleu marine'),(en?'Plum':'Prune'),(en?'Slate':'Ardoise')].map((s,i)=>'<button data-color="'+['#008080','#153769','#64395b','#38465b'][i]+'">'+s+'</button>').join(' '),
- (en?'<h2>My CV</h2><p>Simon Thomas · 2026 · Driving licence (B)</p>':'<h2>Mon CV</h2><p>Simon Thomas · 2026 · Permis B</p>')+['FR','EN'].map(lang=>'<div class="pdfrow">'+icon(5)+'<div><strong>'+(lang==='FR'?'Français':'English')+'</strong><br>'+link(pdf(lang),(en?'Open PDF':'Ouvrir le PDF'))+' · <a href="'+pdf(lang)+(en?'" download>Download</a></div></div>':'" download>Télécharger</a></div></div>')).join('')
+ (en?'<h2>My CV</h2><p>Simon Thomas · Engineering student</p>':'<h2>Mon CV</h2><p>Simon Thomas · Élève ingénieur</p>')+['FR','EN'].map(lang=>'<div class="pdfrow">'+icon(5)+'<div><strong>'+(lang==='FR'?'Français':'English')+'</strong><br>'+link(pdf(lang),(en?'Open PDF':'Ouvrir le PDF'))+' · <a href="'+pdf(lang)+(en?'" download>Download</a></div></div>':'" download>Télécharger</a></div></div>')).join('')
  ];
  paths.push(paths[1]+'<circle cx="15" cy="13" r="5" fill="#bcefff" stroke-width="2"/><path d="M18 17l5 6" stroke-width="3"/>','<path fill="#101010" d="M1 3h22v18H1z"/><path stroke="white" d="M2 5h20M5 10l4 3-4 3m6 0h6"/>');
  apps.push((en?'Explorer':'Explorateur'),'Terminal');contents.push('','');
@@ -245,7 +263,7 @@
    }
    const section=(i,title)=>'<section><h2>'+title+'</h2>'+contents[i].replace(/^<h2>.*?<\/h2>/,'')+'</section>';
    resume.innerHTML='<div class="sheet"><div class="toolbar"><button class="back">← '+(en?'XP desktop':'Bureau XP')+'</button>'+language+'</div>'+
-     '<div class="identity"><small>ENSEEIHT · TOULOUSE</small><h1>Simon Thomas</h1><strong>'+(en?'Computer science and telecommunications student':'Étudiant en informatique et télécommunications')+'</strong><p><a href="mailto:'+email+'">'+email+'</a> · '+link(linkedin,'LinkedIn')+' · '+link(github,'GitHub')+'</p>'+
+     '<div class="identity"><small>ENSEEIHT · TOULOUSE</small><h1>Simon Thomas</h1><strong>'+(en?'Engineering student in computer science and telecommunications':'Élève ingénieur en informatique et télécommunications')+'</strong><p><a href="mailto:'+email+'">'+email+'</a> · '+link(linkedin,'LinkedIn')+' · '+link(github,'GitHub')+'</p>'+
      [en?'EN':'FR',en?'FR':'EN'].map(l=>'<a class="doc" target="_blank" rel="noopener" href="'+pdf(l)+'">CV '+l+' · PDF</a>').join('')+'</div>'+
      '<div class="summary">'+contents[0].slice(contents[0].indexOf('<p>'))+'</div>'+
      section(2,apps[2])+section(1,apps[1])+'</div>';
@@ -382,7 +400,7 @@
          else if(cmd==='open'&&file!==undefined)visit(file);
          else print((en?'Item not found. Type dir.':'Élément introuvable. Tapez dir.'));break;
        case 'whoami':print('Simon Thomas · ENSEEIHT · Toulouse');break;
-       case 'skills':print((en?'Python, Java, C, OCaml, Ada, SQL · Basic Rust':'Python, Java, C, OCaml, Ada, SQL · Notions de Rust'));break;
+       case 'skills':print(skillText);break;
        case 'gridmind':visit([1,0]);break;
        case 'berlekamp':visit([1,1]);break;
        case 'projects':visit(1);break;
