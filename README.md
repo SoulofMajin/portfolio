@@ -4,7 +4,7 @@
 
 ## Projets
 
-- [GridMind](https://github.com/SoulofMajin/GridMind) — comparaison du Q-learning tabulaire et d’un DQN PyTorch avec une stratégie optimale calculée par minimax. [Jouer à la démonstration](https://soulofmajin.github.io/portfolio/gridmind/).
+- [GridMind](https://github.com/SoulofMajin/GridMind) — comparaison du Q-learning tabulaire et d’un DQN PyTorch avec un minimax à cinq coups, dans un duel qui se termine quand la grille est pleine. [Jouer à la démonstration](https://soulofmajin.github.io/portfolio/gridmind/).
 - [Jeu de Berlekamp](https://github.com/SoulofMajin/Berlekamp) — TIPE en OCaml sur les codes correcteurs. [Voir le diaporama](https://github.com/SoulofMajin/Berlekamp/blob/main/presentation.pdf).
 - **Génération procédurale** — simulation collective en Java et Swing. Le dépôt de l’équipe est privé.
 - **Simon XP** — bureau interactif en HTML, CSS et JavaScript avec fenêtres, explorateur et terminal simulé.
