@@ -1,4 +1,4 @@
-# Simon Thomas · Portfolio
+# Simon Thomas — Portfolio
 
 [Explorer le bureau XP](https://soulofmajin.github.io/portfolio/) ou choisir **Mode recruteur** pour parcourir les projets, la formation et les CV sur une seule page. L’interface est disponible en français et en anglais.
 
