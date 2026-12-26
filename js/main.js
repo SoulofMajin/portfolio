@@ -23,7 +23,7 @@
  const apps=[(en?'My profile':'Mon profil'),(en?'Projects':'Mes projets'),(en?'Background':'Mon parcours'),'Contact',(en?'Display':'Affichage'),(en?'My CV':'Mon CV')];
  const link=(url,label)=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+label+'</a>';
  const launch=i=>'<button data-app="'+i+'">'+icon(i)+apps[i]+'</button>';
- const pdf=lang=>new URL('CV_SimonT_2026_'+lang+'.pdf?v=2026d',base).href;
+ const pdf=lang=>new URL('CV_SimonT_2026_'+lang+'.pdf?v=2026e',base).href;
  const email='simon.thomas@etu.toulouse-inp.fr';
  const linkedin='https://www.linkedin.com/in/simon-thomas-8b5b74386';
  const panel=(name,body,expanded=false)=>'<details '+(expanded?'open':'')+'><summary>'+name+'</summary><div>'+body+'</div></details>';
