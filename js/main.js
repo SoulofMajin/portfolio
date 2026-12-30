@@ -76,6 +76,27 @@
  paths.push('<path fill="#d2e7fa" d="M4 5h16l-2 17H6z"/><path fill="#fff" d="M3 3h18v3H3z"/><path stroke="#168545" stroke-width="2" d="M9 12l3-4 4 7H8l1-2"/>');
  apps.push(en?'Recycle Bin':'Corbeille');
  contents.push('<div class="missing"><strong>×</strong><h2>'+(en?'ERROR 404':'ERREUR 404')+'</h2><p>'+(en?'File not found. Even the bin is empty.':'Fichier introuvable. Même la corbeille est vide.')+'</p><button>OK</button></div>');
+ // Keep app IDs stable for saved shortcuts and the recent apps menu.
+ const pppTitle='PPP Career Project';
+ const pppURL=file=>new URL('../ppp/'+file,base).href;
+ const docLink=(file,label)=>link(pppURL(file),label);
+ const folderTitle=en?'Software engineering in healthcare':'Ingénierie logicielle en santé';
+ const pppBody='<p><strong>'+folderTitle+'</strong><br>'+
+   (en?'I want to work on hospital software, then explore AI in medical imaging. Documents are in French unless marked EN.':'Je souhaite développer des logiciels hospitaliers, puis explorer les usages de l’IA en imagerie médicale.')+'</p>'+
+   '<p>'+docLink('soutenance.pptx',en?'Presentation (PowerPoint)':'Soutenance (PowerPoint)')+' / '+docLink('soutenance.pdf',en?'Read the 7 slides (PDF)':'Lire les 7 diapositives (PDF)')+'</p>'+
+   panel(en?'Internship and career research':'Stage et enquête métier',
+     docLink('bilan-stage.pdf',en?'Internship review, summer 2026':'Bilan de stage, été 2026')+'<p>'+docLink('metiers.pdf',en?'Three roles and six sources':'Trois métiers et six sources')+'</p>'+
+     (en?'Toulouse and Réunion Island. My conversations with professionals remain private.':'Toulouse et La Réunion. Je garde mes échanges avec les professionnels confidentiels.'),true)+
+   panel(en?'CVs and sample applications':'CV et exemples de candidatures',
+     link(pdf('FR'),'CV français')+' / '+link(pdf('EN'),'English CV')+
+     '<p><b>Numih France, Toulouse</b><br>'+(en?'Speculative internship application':'Candidature spontanée en stage')+'<br>'+docLink('lettre-numih.pdf','Lettre FR')+' / '+docLink('letter-numih.pdf','Cover letter EN')+'</p>'+
+     '<p><b>GCS TESIS, Le Port</b><br>'+docLink('lettre-tesis.pdf',en?'Internship proposal based on the AI expert vacancy':'Proposition de stage inspirée de l’offre d’expert IA')+'</p>',true)+
+   panel(en?'International mobility':'Mobilité internationale',
+     docLink('mobilite.pdf',en?'Study plan and three preferences':'Projet de mobilité et trois vœux')+
+     '<p>'+(en?'Taiwan and Thailand. Decisions expected in late January or early February 2027.':'Taïwan et Thaïlande. Réponses attendues fin janvier ou début février 2027.')+'</p>',true);
+ paths.push(paths[1]+'<path fill="#2063af" d="M10 13h11v8H10z"/><path stroke="white" fill="none" stroke-width="1.2" d="M13 20v-5h3a1.4 1.4 0 0 1 0 3h-3"/>');
+ apps.push(pppTitle);
+ contents.push('<h2>'+pppTitle+'</h2>'+pppBody);
  root.className='ts98';
  root.innerHTML='<div class="area"><div class="shortcuts">'+apps.map((_,i)=>launch(i)).join('')+'</div></div><div class="launch" hidden>'+apps.map((_,i)=>launch(i)).join('')+'</div><div class="bar"><button class="start" aria-expanded="false">'+icon(0)+(en?'start</button><div class="tasks"></div><time></time></div>':'démarrer</button><div class="tasks"></div><time></time></div>');
  const find=s=>root.querySelector(s), area=find('.area'),menu=find('.launch'),start=find('.start');
@@ -95,8 +116,8 @@
    shortcuts.forEach((b,i)=>{
      const pos=positions[i];
      if(i===8&&!pos&&area.clientWidth>500){fit(b,area.clientWidth-112,area.clientHeight-100);return}
-     fit(b,pos?pos[0]*(area.clientWidth-b.offsetWidth):4+106*Math.floor(i/rows),
-           pos?pos[1]*(area.clientHeight-b.offsetHeight):8+step*(i%rows));
+     fit(b,pos?pos[0]*(area.clientWidth-b.offsetWidth):4+106*Math.floor((i===9?8:i===8?9:i)/rows),
+           pos?pos[1]*(area.clientHeight-b.offsetHeight):8+step*((i===9?8:i===8?9:i)%rows));
    });
  }
  function save(){
@@ -266,7 +287,7 @@
      '<div class="identity"><small>ENSEEIHT — TOULOUSE</small><h1>Simon Thomas</h1><strong>'+(en?'Engineering student in computer science and telecommunications':'Élève ingénieur en informatique et télécommunications')+'</strong><p><a href="mailto:'+email+'">'+email+'</a> — '+link(linkedin,'LinkedIn')+' — '+link(github,'GitHub')+'</p>'+
      [en?'EN':'FR',en?'FR':'EN'].map(l=>'<a class="doc" target="_blank" rel="noopener" href="'+pdf(l)+'">CV '+l+' — PDF</a>').join('')+'</div>'+
      '<div class="summary">'+contents[0].slice(contents[0].indexOf('<p>'))+'</div>'+
-     section(2,apps[2])+section(1,apps[1])+'</div>';
+     section(9,pppTitle)+section(2,apps[2])+section(1,apps[1])+'</div>';
    resume.querySelector('.links').remove();
    resume.querySelector('.directView').parentNode.remove();
    resume.querySelectorAll('details').forEach(d=>d.open=true);
@@ -277,7 +298,7 @@
  const avatar='<span class="avatar">ST</span>';
  function buildMenu(){
    const list=ids=>ids.map(launch).join('');
-   menu.innerHTML='<div class="user">'+avatar+'Simon Thomas</div><div class="columns"><div>'+list([6,7,5])+(en?'<hr><strong>Recent</strong>':'<hr><strong>Récents</strong>')+list(prefs.recent.filter(n=>Number.isInteger(n)&&n>=0&&n<8))+
+   menu.innerHTML='<div class="user">'+avatar+'Simon Thomas</div><div class="columns"><div>'+list([9,6,7,5])+(en?'<hr><strong>Recent</strong>':'<hr><strong>Récents</strong>')+list(prefs.recent.filter(n=>Number.isInteger(n)&&n>=0&&n<8))+
    (prefs.recent.length?'':(en?'<p>No recent apps</p>':'<p>Aucune ouverture</p>'))+'</div><div>'+list([0,1,2,3,4,8])+'</div></div><button class="session">'+modeLabel+'</button>';
    menu.querySelector('.session').onclick=()=>showResume(true);
  }
@@ -335,6 +356,8 @@
  Background:{Education:[2,0],Experience:[2,1]}}:{Bureau:{Documents:'Documents',Projets:'Projets',Parcours:'Parcours',Profil:0,Contact:3},
  Documents:{'CV_FR.pdf':'FR','CV_EN.pdf':'EN'},Projets:{GridMind:[1,0],Berlekamp:[1,1],Terrain:[1,2],Portfolio:[1,3],Flotte:[1,4],Modelisation:[1,5]},
  Parcours:{Formation:[2,0],Experiences:[2,1]}};
+ folders[en?'Desktop':'Bureau'][pppTitle]=9;
+ folders.Documents[pppTitle]=9;
  function visit(file){
    if(['FR','EN'].includes(file)){window.open(pdf(file),'_blank','noopener');return}
    const [id,index]=Array.isArray(file)?file:[file];
@@ -370,7 +393,7 @@
    el.innerHTML=(en?'<div class="output" role="log"></div><form><span></span><input aria-label="Command" autocomplete="off" spellcheck="false"></form>':'<div class="output" role="log"></div><form><span></span><input aria-label="Commande" autocomplete="off" spellcheck="false"></form>');
    const [out,form]=el.children,input=form.querySelector('input'),prompt=form.firstChild;
    let cwd=home,history=[],at=0;
-   const commands=['help','dir','cd','open','whoami','skills','projects','gridmind','berlekamp','education','experience','contact','cv','github','cls','exit'];
+   const commands=['help','dir','cd','open','whoami','skills','ppp','projects','gridmind','berlekamp','education','experience','contact','cv','github','cls','exit'];
    function print(line){out.append(document.createTextNode(line+'\n'))}
    print((en?'Simon XP — Portfolio terminal\nType help to list commands.':'Simon XP — Terminal du portfolio\nTapez help pour afficher les commandes.'));
    function ready(){prompt.textContent=locationName(cwd)+'>';el.scrollTop=el.scrollHeight}
@@ -392,7 +415,7 @@
      const [cmd,arg='']=raw.toLowerCase().split(/\s+/);
      const file=folders[cwd][names().find(n=>n.toLowerCase()===arg)];
      switch(cmd){
-       case 'help':print((en?'dir — list files\ncd Folder — enter | cd .. — go up\nopen Name — open an item\nwhoami — skills — projects — gridmind — berlekamp — education\nexperience — contact — cv [fr/en] — github\ncls — clear | exit — close':'dir — lister les fichiers\ncd Dossier — entrer | cd .. — remonter\nopen Nom — ouvrir un élément\nwhoami — skills — projects — gridmind — berlekamp — education\nexperience — contact — cv [fr/en] — github\ncls — effacer | exit — fermer'));break;
+       case 'help':print((en?'dir — list files\ncd Folder — enter | cd .. — go up\nopen Name — open an item\nwhoami — skills — ppp — projects — gridmind — berlekamp — education\nexperience — contact — cv [fr/en] — github\ncls — clear | exit — close':'dir — lister les fichiers\ncd Dossier — entrer | cd .. — remonter\nopen Nom — ouvrir un élément\nwhoami — skills — ppp — projects — gridmind — berlekamp — education\nexperience — contact — cv [fr/en] — github\ncls — effacer | exit — fermer'));break;
        case 'dir':print(names().join('   '));break;
        case 'cd':case 'open':
          if(arg==='..'||arg==='/')cwd=home;
@@ -407,6 +430,7 @@
        case 'education':visit([2,0]);break;
        case 'experience':visit([2,1]);break;
        case 'contact':visit(3);break;
+       case 'ppp':openApp(9);break;
        case 'github':window.open(github,'_blank','noopener');break;
        case 'cv':visit(['fr','en'].includes(arg)?arg.toUpperCase():5);break;
        case 'cls':out.replaceChildren();break;
@@ -480,7 +504,8 @@
  const observer=new ResizeObserver(()=>{arrange();dismiss();windows.forEach(w=>{if(!w.hidden&&!w.classList.contains('full'))fit(w)})});observer.observe(area);
  function tick(){find('time').textContent=new Date().toLocaleTimeString((en?'en-GB':'fr-FR'),{hour:'2-digit',minute:'2-digit'})}
  tick();const timer=setInterval(()=>root.isConnected?tick():clearInterval(timer),10000);
- if(prefs.recruiter)showResume(true);
+ if(!refresh&&new URLSearchParams(location.search).get('ppp')==='1')openApp(9);
+ else if(prefs.recruiter)showResume(true);
  else if(refresh)openApp(4);
  else welcome(prefs.boot);
  }

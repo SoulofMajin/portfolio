@@ -19,3 +19,7 @@ GitHub Pages publie la branche `test-odoo`. Odoo charge les ressources depuis ce
 ## Licence
 
 La [licence MIT](LICENSE) couvre le code original de Simon Thomas. Les CV, données personnelles, photos, illustrations, présentations et ressources de tiers sont exclus de cette licence.
+
+## PPP Career Project
+
+[Accès direct au dossier du jury](https://soulofmajin.github.io/portfolio/?ppp=1). Le dossier est accessible depuis le bureau, le menu Démarrer, l’explorateur, le mode recruteur et la commande `ppp`. Les documents personnels de `ppp/` sont exclus de la licence MIT.
